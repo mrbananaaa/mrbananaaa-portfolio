@@ -1,0 +1,38 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "dev",
+	"version": "1.0.0",
+	"description": "",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "pnpm run --parallel --filter='./apps/*' build",
+		"dev": "pnpm run --parallel --filter='./apps/**' dev",
+		"typecheck": "pnpm run --parallel typecheck",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"dev:build": "docker compose --project-directory . --progress plain -f ./docker/compose.dev.yaml build",
+		"dev:up": "docker compose --project-directory . -f ./docker/compose.dev.yaml up -d",
+		"dev:down": "docker compose --project-directory . -f ./docker/compose.dev.yaml down",
+		"dev:logs": "docker compose --project-directory . -f ./docker/compose.dev.yaml logs -f"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.15.0",
+			"onFail": "download"
+		},
+		"engines": {
+			"node": ">=24",
+			"pnpm": ">=12"
+		}
+	},
+	"packageManager": "pnpm@12.15.0",
+	"devDependencies": {
+		"@biomejs/biome": "catalog:tooling",
+		"typescript": "catalog:tooling"
+	}
+}

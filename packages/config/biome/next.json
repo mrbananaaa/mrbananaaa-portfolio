@@ -1,0 +1,38 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+	"root": false,
+	"linter": {
+		"rules": {
+			"recommended": true,
+			"correctness": {
+				"useExhaustiveDependencies": "warn"
+			},
+			"nursery": {
+				"noTailwindArbitraryValue": "warn",
+				"noTailwindLegacyUtilities": "warn",
+				"noTailwindRawColors": "off",
+				"noTailwindRestyledComponents": "off",
+				"useTailwindShorthandClasses": "warn",
+				"useTailwindSortedClasses": "error"
+			}
+		},
+		"domains": {
+			"react": "recommended",
+			"next": "recommended",
+			"tailwind": "all",
+			"types": "recommended"
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/app/**", "**/pages/**", "**/components/**"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noExplicitAny": "off"
+					}
+				}
+			}
+		}
+	]
+}

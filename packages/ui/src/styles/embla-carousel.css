@@ -1,0 +1,8 @@
+.embla__container {
+	@apply ml-0 mr-2;
+	touch-action: pan-y pinch-zoom;
+}
+
+.carousel-item {
+	@apply shrink-0 mr-2 select-none;
+}

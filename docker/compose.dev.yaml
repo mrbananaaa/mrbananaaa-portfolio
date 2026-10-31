@@ -1,0 +1,66 @@
+services:
+  entry-point:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+      # - "8443:443"
+      # - "8443:443/udp" # Optional: HTTP/3
+    env_file:
+      - ./infra/caddy/.env.caddy.local
+    volumes:
+      - ./infra/caddy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  web:
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile
+      target: deps
+    command: pnpm --filter web dev --port 3000 --host 0.0.0.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      VITE_BASE_PATH: "/"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - type: bind
+        source: ./apps/web/
+        target: /app/apps/web/
+      - type: bind
+        source: ./packages/
+        target: /app/packages/
+      - type: bind
+        source: ./apps/web/vite.config.ts
+        target: /app/apps/web/vite.config.ts
+      - type: volume
+        target: /app/node_modules
+      - type: volume
+        target: /app/apps/web/node_modules
+
+  cms:
+    build:
+      context: .
+      dockerfile: ./apps/cms/Dockerfile
+      target: deps
+    command: pnpm --filter cms dev --port 3000 -H 0.0.0.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - type: bind
+        source: ./apps/cms/
+        target: /app/apps/cms/
+      - type: bind
+        source: ./packages/
+        target: /app/packages/
+      - type: volume
+        target: /app/node_modules
+      - type: volume
+        target: /app/apps/web/node_modules
+
+volumes:
+  caddy_data:
+  caddy_config:

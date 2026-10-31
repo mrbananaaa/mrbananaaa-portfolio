@@ -1,0 +1,25 @@
+{
+  auto_https off
+}
+
+:80 {
+  encode gzip zstd
+
+  @cms {
+    path /cms /cms/*
+  }
+
+  handle {$LANDING_DEBUG} {
+    respond "hello on /landing"
+  }
+
+  handle @cms {
+    reverse_proxy {$PAYLOAD_UPSTREAM}
+  }
+
+  handle {
+    reverse_proxy {$LANDING_UPSTREAM} {
+      header_up X-Accel-Buffering "no"
+    }
+  }
+}

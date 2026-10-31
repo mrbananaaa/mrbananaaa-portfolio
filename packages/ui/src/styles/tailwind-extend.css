@@ -1,0 +1,71 @@
+@import "./theme.css";
+@import "tailwindcss";
+
+@theme inline {
+	/* Font */
+	--font-display: var(--font-dm-sans);
+	--font-body: var(--font-inter);
+	--font-sans: "Geist Variable", sans-serif;
+	--font-mono: var(--font-consolas);
+	--font-heading: var(--font-sans);
+	--font-anybody: var(--font-anybody);
+
+	/* Brand color */
+	--color-background: var(--color-b-background);
+	--color-foreground: var(--color-b-foreground);
+	--color-primary: var(--color-b-primary);
+	--color-primary-foreground: var(--color-b-primary-foreground);
+	--color-muted-foreground: var(--color-b-muted-foreground);
+
+	/* grid utils */
+	--spacing-grid-outside: calc(
+		var(--grid-viewport-anchor) -
+		var(--grid-half-width)
+	);
+	--spacing-mgw: var(--grid-max-width);
+}
+
+@layer utilities {
+	/* Hide scrollbar for Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	/* Hide scrollbar for IE, Edge and Firefox */
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+}
+
+@layer components {
+	/* Typhography */
+	.section-title {
+		@apply font-display font-semibold tracking-[-0.06em] text-3xl md:text-4xl lg:text-5xl underline underline-offset-2 decoration-2 decoration-primary selection:bg-primary;
+	}
+
+	.section-subtitle {
+		@apply text-muted-foreground text-sm md:text-base tracking-[-0.06em] selection:bg-primary selection:text-foreground;
+	}
+
+	/* Marque Row Text */
+	.marque-solid-text {
+		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-primary uppercase;
+		-webkit-text-stroke-width: 1px;
+		-webkit-text-stroke-color: rgba(from var(--b-foreground) r g b / 0.1);
+	}
+
+	.marque-stroke-text {
+		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-foreground uppercase;
+		-webkit-text-stroke-width: 1px;
+		-webkit-text-stroke-color: rgba(from var(--b-foreground) r g b / 0.5);
+	}
+}
+
+@layer base {
+	body {
+		@apply bg-background text-foreground;
+	}
+	html {
+		@apply font-sans;
+	}
+}
