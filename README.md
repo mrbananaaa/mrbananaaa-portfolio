@@ -28,4 +28,3 @@ TODO: configure this for vscode too
     - biome: 2.6.3
     - vite: ^8.0.0
     - shadcn: ^4.23.0
-
