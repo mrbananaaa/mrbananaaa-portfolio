@@ -1,16 +1,30 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 interface LandingAnimationProps {
 	onFinish: () => void;
 }
 
 export const LandingAnimation = ({ onFinish }: LandingAnimationProps) => {
-	const containerRef = useRef(null);
+	const containerRef = useRef<HTMLDivElement>(null);
+	const finishTimeoutRef = useRef<number | null>(null);
+
+	useEffect(() => {
+		return () => {
+			if (finishTimeoutRef.current !== null) {
+				window.clearTimeout(finishTimeoutRef.current);
+			}
+		};
+	}, []);
 
 	useGSAP(
 		() => {
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				onFinish();
+				return;
+			}
+
 			const tl = gsap.timeline();
 
 			tl.to("#main-box", {
@@ -48,7 +62,7 @@ export const LandingAnimation = ({ onFinish }: LandingAnimationProps) => {
 					height: 0,
 					duration: 0.2,
 					onComplete: () => {
-						setTimeout(onFinish, 200);
+						finishTimeoutRef.current = window.setTimeout(onFinish, 200);
 					},
 				})
 				.to(containerRef.current, {

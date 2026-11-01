@@ -1,6 +1,11 @@
 import { type NavlistProps } from "./types";
 
-export const NavList = ({ navItems, activeNav, onClick }: NavlistProps) => {
+export const NavList = ({
+	navItems,
+	activeNav,
+	onClick,
+	onNavigate,
+}: NavlistProps) => {
 	return (
 		<>
 			{navItems.map(({ label, url }) => (
@@ -9,6 +14,7 @@ export const NavList = ({ navItems, activeNav, onClick }: NavlistProps) => {
 						href={`${url}`}
 						onClick={(e) => {
 							onClick(e, url);
+							onNavigate?.();
 						}}
 						className={`${url === activeNav ? "bg-primary text-foreground" : ""} transition-all duration-700`}
 					>

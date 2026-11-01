@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { HamburgerButton } from "@/components/ui/hamburger-button";
 
 interface MoboNav {
-	nav?: React.ReactNode;
+	nav?: (onNavigate: () => void) => React.ReactNode;
 }
 
 const Logo = () => {
@@ -67,17 +67,11 @@ export const MoboNav = ({ nav }: MoboNav) => {
 						</div>
 
 						<div className="no-scrollbar mt-20 flex-1 overflow-x-hidden overflow-y-scroll">
-							<button
-								type="button"
-								className="block w-full"
-								onClick={() => {
-									setIsNavOpen((prev) => !prev);
-								}}
+							<ul
+								className="font-display text-background flex w-full cursor-default flex-col items-start gap-6 gap-y-3 pl-4 text-6xl font-semibold"
 							>
-								<ul className="font-display text-background flex w-full cursor-default flex-col items-start gap-6 gap-y-3 pl-4 text-6xl font-semibold">
-									{nav ? nav : null}
-								</ul>
-							</button>
+								{nav?.(() => setIsNavOpen(false))}
+							</ul>
 						</div>
 
 						<div className="text-muted-foreground flex items-center justify-center">

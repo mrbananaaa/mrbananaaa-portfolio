@@ -3,7 +3,10 @@ export type Meta = React.DetailedHTMLProps<
 	HTMLMetaElement
 >;
 
-export const meta = (baseUrl: string): Meta[] => [
+export const meta = (siteUrl: string): Meta[] => {
+	const socialImageUrl = new URL("/static-og.png", siteUrl).toString();
+
+	return [
 	{
 		charSet: "utf-8",
 	},
@@ -35,11 +38,11 @@ export const meta = (baseUrl: string): Meta[] => [
 	},
 	{
 		property: "og:image",
-		content: `/static-og.png`,
+		content: socialImageUrl,
 	},
 	{
 		property: "og:url",
-		content: `${baseUrl}`,
+		content: siteUrl,
 	},
 	// X / Twitter
 	{
@@ -48,11 +51,11 @@ export const meta = (baseUrl: string): Meta[] => [
 	},
 	{
 		name: "twitter:url",
-		content: `${baseUrl}`,
+		content: siteUrl,
 	},
 	{
 		name: "twitter:image",
-		content: "/static-og.png",
+		content: socialImageUrl,
 	},
 	{
 		name: "twitter:title",
@@ -63,4 +66,5 @@ export const meta = (baseUrl: string): Meta[] => [
 		content:
 			"Self-taught full-stack engineer focused on APIs, real-time systems, and scalable web applications.",
 	},
-];
+	];
+};

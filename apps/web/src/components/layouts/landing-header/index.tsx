@@ -124,13 +124,14 @@ const LandingHeader = ({ ...props }: SiteHeaderProps) => {
 								</ul>
 							) : (
 								<MoboNav
-									nav={
+									nav={(onNavigate) => (
 										<NavList
 											navItems={NAV_LIST}
 											activeNav={activeNav}
 											onClick={(e, url) => navigateTo(e, url)}
+											onNavigate={onNavigate}
 										/>
-									}
+									)}
 								/>
 							)}
 						</ClientOnly>

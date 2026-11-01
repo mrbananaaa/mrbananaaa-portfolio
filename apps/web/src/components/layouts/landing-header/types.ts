@@ -5,6 +5,7 @@ export interface NavItem {
 
 export interface NavlistProps {
 	onClick: (event: React.MouseEvent<HTMLAnchorElement>, url: string) => void;
+	onNavigate?: () => void;
 	activeNav: string;
 	navItems: NavItem[];
 }
