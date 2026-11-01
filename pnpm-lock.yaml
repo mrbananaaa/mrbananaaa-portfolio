@@ -209,6 +209,9 @@ importers:
       '@biomejs/biome':
         specifier: catalog:tooling
         version: 2.6.3
+      '@repo/config':
+        specifier: workspace:*
+        version: link:packages/config
       typescript:
         specifier: catalog:tooling
         version: 6.0.3

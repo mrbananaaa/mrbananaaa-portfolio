@@ -9,7 +9,7 @@
 		"build": "pnpm run --parallel --filter='./apps/*' build",
 		"dev": "pnpm run --parallel --filter='./apps/**' dev",
 		"typecheck": "pnpm run --parallel typecheck",
-		"lint": "biome check .",
+		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"dev:build": "docker compose --project-directory . --progress plain -f ./docker/compose.dev.yaml build",
 		"dev:up": "docker compose --project-directory . -f ./docker/compose.dev.yaml up -d",
@@ -33,6 +33,7 @@
 	"packageManager": "pnpm@12.15.0",
 	"devDependencies": {
 		"@biomejs/biome": "catalog:tooling",
+		"@repo/config": "workspace:*",
 		"typescript": "catalog:tooling"
 	}
 }

@@ -21,7 +21,23 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const motionElements = {
+type MotionElementType =
+	| "article"
+	| "div"
+	| "h1"
+	| "h2"
+	| "h3"
+	| "h4"
+	| "h5"
+	| "h6"
+	| "li"
+	| "p"
+	| "section"
+	| "span";
+
+type MotionElementComponent = DOMMotionComponents[MotionElementType];
+
+const motionElements: Record<MotionElementType, MotionElementComponent> = {
 	article: m.article,
 	div: m.div,
 	h1: m.h1,
@@ -34,12 +50,7 @@ const motionElements = {
 	p: m.p,
 	section: m.section,
 	span: m.span,
-} as const;
-
-type MotionElementType = Extract<
-	keyof DOMMotionComponents,
-	keyof typeof motionElements
->;
+};
 
 type TypingAnimationMotionComponent = ComponentType<
 	Omit<HTMLMotionProps<"span">, "ref"> & RefAttributes<HTMLElement>
