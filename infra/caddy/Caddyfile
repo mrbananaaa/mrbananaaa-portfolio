@@ -1,0 +1,9 @@
+:8080 {
+  encode gzip zstd
+
+  handle {
+    reverse_proxy web.railway.internal:8080 {
+      header_up X-Accel-Buffering "no"
+    }
+  }
+}
