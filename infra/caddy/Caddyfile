@@ -1,6 +1,14 @@
 {$DOMAIN::8080} {
   encode gzip zstd
 
+  @cms {
+    path /cms /cms/*
+  }
+
+  handle @cms {
+    reverse_proxy {$CMS_UPSTREAM}:{$CMS_PORT}
+  }
+
   handle {
     reverse_proxy {$LANDING_UPSTREAM}:{$LANDING_PORT} {
       header_up X-Accel-Buffering "no"
