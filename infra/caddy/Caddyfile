@@ -2,7 +2,7 @@
   encode gzip zstd
 
   handle {
-    reverse_proxy {$LANDING_UPSTREAM} {
+    reverse_proxy {$LANDING_UPSTREAM:LANDING_PORT} {
       header_up X-Accel-Buffering "no"
     }
   }
