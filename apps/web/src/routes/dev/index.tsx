@@ -8,12 +8,14 @@ export const Route = createFileRoute("/dev/")({
 });
 
 function RouteComponent() {
-	const { data, isLoading } = useQuery({
+	const { data } = useQuery({
 		queryKey: ["media"],
 		queryFn: async () => {
 			return fetch("/cms/api/media").then((res) => res.json());
 		},
 	});
+
+	console.log("data from payload:", data);
 
 	return (
 		<div className="flex min-h-svh w-svw items-center justify-center">
@@ -24,10 +26,7 @@ function RouteComponent() {
 
 				<div className="max-w-sm text-sm text-slate-400">{DEV_WORDS}</div>
 
-				<div>
-					<div>Data from payload:</div>
-					<p>{isLoading ? <span>Loading</span> : <span>{data}</span>}</p>
-				</div>
+				<div></div>
 
 				<div></div>
 
