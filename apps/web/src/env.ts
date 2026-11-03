@@ -4,7 +4,7 @@ import { z } from "zod";
 export const env = createEnv({
 	server: {
 		SERVER_URL: z.url().optional(),
-		UPSTREAM_DEV_ORIGIN: z.url().default(""),
+		UPSTREAM_DEV_ORIGIN: z.string().default(""),
 	},
 
 	/**
