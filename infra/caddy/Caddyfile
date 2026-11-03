@@ -1,8 +1,8 @@
-:8080 {
+{$DOMAIN::8080} {
   encode gzip zstd
 
   handle {
-    reverse_proxy web.railway.internal:8080 {
+    reverse_proxy {$LANDING_UPSTREAM} {
       header_up X-Accel-Buffering "no"
     }
   }
