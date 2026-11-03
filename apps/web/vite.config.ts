@@ -1,4 +1,4 @@
-import { ALLOWED_DEV_ORIGINS } from "@repo/constants";
+import { devOrigin } from "@repo/constants";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
@@ -6,6 +6,8 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
+
+import { env } from "./src/env.ts";
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
@@ -18,7 +20,7 @@ const config = defineConfig({
 		babel({ presets: [reactCompilerPreset()] }),
 	],
 	server: {
-		allowedHosts: [...ALLOWED_DEV_ORIGINS],
+		allowedHosts: [...devOrigin(env.UPSTREAM_DEV_ORIGIN)],
 	},
 });
 
