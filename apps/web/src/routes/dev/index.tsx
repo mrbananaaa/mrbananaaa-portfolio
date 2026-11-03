@@ -8,7 +8,7 @@ export const Route = createFileRoute("/dev/")({
 });
 
 function RouteComponent() {
-	const { data, isFetched } = useQuery({
+	const { data, isLoading } = useQuery({
 		queryKey: ["media"],
 		queryFn: async () => {
 			return fetch("/cms/api/media").then((res) => res.json());
@@ -26,7 +26,7 @@ function RouteComponent() {
 
 				<div>
 					<div>Data from payload:</div>
-					<p>{isFetched && data}</p>
+					<p>{isLoading ? <span>Loading</span> : <span>{data}</span>}</p>
 				</div>
 
 				<div></div>
