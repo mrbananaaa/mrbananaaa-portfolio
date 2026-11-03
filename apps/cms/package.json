@@ -24,6 +24,7 @@
 		"@payloadcms/richtext-lexical": "3.92.0",
 		"@payloadcms/ui": "3.92.0",
 		"@repo/constants": "workspace:*",
+		"@repo/types": "workspace:*",
 		"@tailwindcss/postcss": "^4.3.3",
 		"cross-env": "^7.0.3",
 		"dotenv": "16.4.7",

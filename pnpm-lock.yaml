@@ -248,6 +248,9 @@ importers:
       '@repo/constants':
         specifier: workspace:*
         version: link:../../packages/constants
+      '@repo/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@tailwindcss/postcss':
         specifier: ^4.3.3
         version: 4.3.3
@@ -489,6 +492,15 @@ importers:
         version: link:../config
       typescript:
         specifier: ^6.0.3
+        version: 6.0.3
+
+  packages/types:
+    devDependencies:
+      '@repo/config':
+        specifier: workspace:*
+        version: link:../config
+      typescript:
+        specifier: catalog:tooling
         version: 6.0.3
 
   packages/ui:
