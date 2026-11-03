@@ -8,6 +8,8 @@ import { type NextConfig } from "next";
 const __filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(__filename);
 
+const railwayDevOrigin = process.env.RAILWAY_DEV_ORIGIN ?? "";
+
 const nextConfig: NextConfig = {
 	images: {
 		localPatterns: [
@@ -28,7 +30,7 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		root: path.resolve(dirname, "../../"),
 	},
-	allowedDevOrigins: [...ALLOWED_DEV_ORIGINS],
+	allowedDevOrigins: [...ALLOWED_DEV_ORIGINS, railwayDevOrigin],
 	basePath: "/cms",
 	redirects: async () => {
 		return [
