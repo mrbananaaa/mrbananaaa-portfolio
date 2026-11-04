@@ -4,6 +4,11 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./*": {
+			"types": "./src/*.tsx",
+			"import": "./src/*.tsx",
+			"default": "./src/*.tsx"
+		},
 		"./components/*": {
 			"types": "./src/components/*.tsx",
 			"default": "./src/components/*.tsx"

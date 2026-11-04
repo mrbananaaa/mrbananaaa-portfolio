@@ -23,7 +23,10 @@ export default buildConfig({
 	editor: lexicalEditor(),
 	secret: process.env.PAYLOAD_SECRET || "",
 	typescript: {
-		outputFile: path.resolve(dirname, "payload-types.ts"),
+		outputFile: path.resolve(
+			dirname,
+			"../../../packages/types/src/payload-types.ts",
+		),
 	},
 	db: sqliteAdapter({
 		client: {

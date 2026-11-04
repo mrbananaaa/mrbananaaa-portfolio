@@ -1,22 +1,20 @@
 import { DEV_WORDS } from "@repo/constants";
-import { useQuery } from "@tanstack/react-query";
-// import { Badge } from "@repo/ui/components/badge";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/dev/")({
+	loader: async () => {
+		const isDev = import.meta.env.DEV;
+
+		if (!isDev) {
+			throw notFound();
+		}
+
+		return {};
+	},
 	component: RouteComponent,
 });
 
 function RouteComponent() {
-	const { data } = useQuery({
-		queryKey: ["media"],
-		queryFn: async () => {
-			return fetch("/cms/api/media").then((res) => res.json());
-		},
-	});
-
-	console.log("data from payload:", data);
-
 	return (
 		<div className="flex min-h-svh w-svw items-center justify-center">
 			<div className="flex min-w-1/3 flex-col gap-y-2 rounded-lg border border-white/50 p-4">
@@ -26,9 +24,9 @@ function RouteComponent() {
 
 				<div className="max-w-sm text-sm text-slate-400">{DEV_WORDS}</div>
 
-				<div></div>
+				<div>the docker compose dev working!</div>
 
-				<div></div>
+				<div>not that fast but okay!</div>
 
 				<div></div>
 			</div>
