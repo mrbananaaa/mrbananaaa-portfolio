@@ -18,13 +18,15 @@ services:
       context: .
       dockerfile: ./apps/web/Dockerfile
       target: deps
-    command: pnpm --filter web dev --port 3000 --host 0.0.0.0
     restart: unless-stopped
     environment:
       NODE_ENV: development
       VITE_BASE_PATH: "/"
       CHOKIDAR_USEPOLLING: "true"
     volumes:
+      - ./package.json:/app/package.json
+      - ./pnpm-workspace.yaml:/app/pnpm-workspace.yaml
+      - ./pnpm-lock.yaml:/app/pnpm-lock.yaml
       - type: bind
         source: ./apps/web/
         target: /app/apps/web/
@@ -35,21 +37,31 @@ services:
         source: ./apps/web/vite.config.ts
         target: /app/apps/web/vite.config.ts
       - type: volume
+        target: /app/apps/web/.output
+      - type: volume
         target: /app/node_modules
       - type: volume
         target: /app/apps/web/node_modules
+      - type: volume
+        source: pnpm_store
+        target: /var/cache/pnpm
+    command: >
+      sh -c "pnpm install --store-dir /var/cache/pnpm --frozen-lockfile && 
+             pnpm --filter web dev --port 3000 --host 0.0.0.0"
 
   cms:
     build:
       context: .
       dockerfile: ./apps/cms/Dockerfile
       target: deps
-    command: pnpm --filter cms dev --port 3000 -H 0.0.0.0
     restart: unless-stopped
     environment:
       NODE_ENV: development
       CHOKIDAR_USEPOLLING: "true"
     volumes:
+      - ./package.json:/app/package.json
+      - ./pnpm-workspace.yaml:/app/pnpm-workspace.yaml
+      - ./pnpm-lock.yaml:/app/pnpm-lock.yaml
       - type: bind
         source: ./apps/cms/
         target: /app/apps/cms/
@@ -57,10 +69,19 @@ services:
         source: ./packages/
         target: /app/packages/
       - type: volume
+        target: /app/apps/cms/.next
+      - type: volume
         target: /app/node_modules
       - type: volume
         target: /app/apps/cms/node_modules
+      - type: volume
+        source: pnpm_store
+        target: /var/cache/pnpm
+    command: >
+      sh -c "pnpm install --store-dir /var/cache/pnpm --frozen-lockfile && 
+             pnpm --filter cms dev --port 3000 -H 0.0.0.0"
 
 volumes:
   caddy_data:
   caddy_config:
+  pnpm_store:
