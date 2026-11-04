@@ -59,7 +59,7 @@ services:
       - type: volume
         target: /app/node_modules
       - type: volume
-        target: /app/apps/web/node_modules
+        target: /app/apps/cms/node_modules
 
 volumes:
   caddy_data:
