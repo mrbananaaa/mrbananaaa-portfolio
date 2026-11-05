@@ -1,6 +1,5 @@
 import { type MediaAsset } from "@repo/types";
-
-import { type Media } from "../../payload-types";
+import { type Media } from "@repo/types/payload-types";
 
 export const mapMediaToAsset = (media: Media): MediaAsset => ({
 	id: media.id,

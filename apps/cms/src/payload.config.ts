@@ -3,11 +3,17 @@ import { fileURLToPath } from "node:url";
 
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { type Config } from "@repo/types/payload-types";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { Media } from "./collections/Media";
-import { Users } from "./collections/Users";
+import { Images } from "./payload/collections/images";
+import { Users } from "./payload/collections/users";
+
+declare module "payload" {
+	export interface GeneratedTypes extends Config {}
+}
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -19,7 +25,7 @@ export default buildConfig({
 			baseDir: path.resolve(dirname),
 		},
 	},
-	collections: [Users, Media],
+	collections: [Users, Media, Images],
 	editor: lexicalEditor(),
 	secret: process.env.PAYLOAD_SECRET || "",
 	typescript: {
@@ -27,6 +33,7 @@ export default buildConfig({
 			dirname,
 			"../../../packages/types/src/payload-types.ts",
 		),
+		declare: false,
 	},
 	db: sqliteAdapter({
 		client: {

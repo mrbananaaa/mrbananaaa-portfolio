@@ -1,0 +1,29 @@
+import { type CollectionConfig } from "payload";
+
+import { isProd } from "@/env";
+
+// TODO: ACCESS CONTROL
+
+export const Images: CollectionConfig = {
+	slug: "images",
+	access: {},
+	admin: {
+		group: "Media",
+	},
+	upload: {
+		mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/svg+xml"],
+		disableLocalStorage: isProd,
+	},
+	fields: [
+		{
+			name: "alt",
+			label: "Alternate Text",
+			type: "text",
+			required: true,
+		},
+		{
+			name: "caption",
+			type: "textarea",
+		},
+	],
+};
