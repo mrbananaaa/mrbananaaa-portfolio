@@ -1,3 +1,4 @@
+import { type Image } from "@repo/types/payload-types";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { type QueryClient } from "@tanstack/react-query";
 import {
@@ -9,8 +10,9 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { AppProvider } from "@/components/providers/app-provider";
-import { env } from "@/env";
-import { meta } from "@/features/seo/meta";
+import { getLandingMetadata } from "@/features/landing/api/landing.functions";
+import { RootErrorComponent } from "@/features/landing/components/error/root-error";
+import { meta } from "@/features/landing/components/metadata";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
@@ -28,26 +30,50 @@ export interface RouterContext {
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-	head: () => ({
-		meta: meta(env.VITE_SITE_URL),
-		links: [
+	loader: () => getLandingMetadata(),
+	head: ({ loaderData }) => {
+		const defaultLinks = [
 			{
 				rel: "stylesheet",
 				href: appCss,
 			},
 			{
 				rel: "canonical",
-				href: env.VITE_SITE_URL,
+				href: "https://dev.banana.com",
 			},
 			{
 				rel: "icon",
 				type: "image/svg+xml",
 				href: "/logo-dark.svg",
 			},
-		],
-	}),
+		];
+
+		if (!loaderData) {
+			return {
+				links: [...defaultLinks],
+			};
+		}
+
+		const { page, og } = loaderData;
+
+		return {
+			links: [...defaultLinks],
+			meta: meta({
+				pageTitle: page.title,
+				pageDescription: page.description,
+				ogTitle: og.title,
+				ogDescription: og.description,
+				ogType: og.type,
+				ogUrl: og.url,
+				ogSiteName: og.site_name,
+				ogImageUrl: (og.image as Image).url ?? "",
+			}),
+		};
+	},
 	shellComponent: RootDocument,
 	component: RootComponent,
+	pendingComponent: PendingComponent,
+	errorComponent: RootErrorComponent,
 });
 
 function RootComponent() {
@@ -55,6 +81,18 @@ function RootComponent() {
 		<AppProvider>
 			<Outlet />
 		</AppProvider>
+	);
+}
+
+function PendingComponent() {
+	return (
+		<div
+			style={{
+				minHeight: "100svh",
+				width: "100svw",
+				backgroundColor: "#ffce20",
+			}}
+		/>
 	);
 }
 

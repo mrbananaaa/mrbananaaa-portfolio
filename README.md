@@ -29,6 +29,13 @@ TODO: configure this for vscode too
     - vite: ^8.0.0
     - shadcn: ^4.23.0
 
+### environment variable notes - DELETE LATER
+- landing
+    - need to know where the cms for the api fetching
+
+- cms
+    - need to know where the landing for live preview
+
 ## Showcase case studies
 
 The static example at `apps/web/src/routes/showcase/index.tsx` demonstrates the
@@ -194,3 +201,57 @@ generation deterministic on the server and avoid using browser-only state.
   checks pass for every supported locale.
 - Web typecheck, lint, build, and the relevant route/SEO tests pass before
   release.
+
+### Rewrite Env
+
+The Problem (Why it crashed)
+
+In TanStack Start / Vite, import.meta.env strips away variables that aren't prefixed with VITE_ on the client side. When you did { ...process.env, ...import.meta.env }, variables like UPSTREAM_URL became undefined in the browser. Because it was in sharedSchema, t3-env evaluated it on bootup, found undefined, and crashed—even though you weren't using it yet.
+
+The Solution (The "Safe" Way)
+
+1. Move server-only variables out of sharedSchema and into serverSchema.
+2. Explicitly separate your runtime environments instead of spreading (...) objects blindly. This prevents secret leaks and ensures NODE_ENV doesn't fall back to defaults in production.
+
+```ts
+// ─── STEP 1: DEFINE CONFIG (env.config.ts) ───────────────────────────────────
+import { z } from "zod";
+
+export const sharedSchema = {
+  NODE_ENV: z.enum(["production", "development", "testing"]).default("development"),
+};
+
+export const serverSchema = {
+  UPSTREAM_URL: z.string().url(),     // 👈 Kept here so the client bundle completely ignores it
+  UPSTREAM_DEV_URL: z.string().url(),
+  CMS_INTERNAL_URL: z.string().url(),
+};
+
+export const clientSchema = {
+  VITE_SITE_PUBLIC_URL: z.string().url(),
+};
+
+// ─── STEP 2: EXPLICIT RUNTIME MAPPING (env.ts) ───────────────────────────────
+import { createEnv } from "@t3-oss/env-core";
+import { serverSchema, clientSchema, sharedSchema } from "./env.config";
+
+export const env = createEnv({
+  server: serverSchema,
+  client: clientSchema,
+  shared: sharedSchema,
+  clientPrefix: "VITE_",
+  
+  // 🛡️ Explicitly map runtimes to prevent undefined crashes and secret leaks
+  runtimeEnv: typeof window === "undefined" 
+    ? {
+        ...process.env,
+        NODE_ENV: process.env.NODE_ENV,
+      }
+    : {
+        NODE_ENV: import.meta.env.MODE, // Uses Vite's optimized environment string
+        VITE_SITE_PUBLIC_URL: import.meta.env.VITE_SITE_PUBLIC_URL,
+      },
+      
+  emptyStringAsUndefined: true,
+});
+```

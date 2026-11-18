@@ -1,15 +1,36 @@
-node_modules
-**/node_modules
-**/.next
-**/.tanstack
-
-**/.output
-**/dist
-
-.git
-.gitignore
-.claude
-.vscode
-
 .direnv
 .artifact
+
+# Dependencies
+node_modules
+**/node_modules
+
+# Git
+.git
+.gitignore
+
+# Build outputs
+**/dist
+**/build
+**/.output
+**/.next
+**/coverage
+
+# Tooling caches
+**/.turbo
+**/.cache
+
+# Environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+

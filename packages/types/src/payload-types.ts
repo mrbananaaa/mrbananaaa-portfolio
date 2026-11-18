@@ -89,8 +89,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'landing-page': LandingPage;
+  };
+  globalsSelect: {
+    'landing-page': LandingPageSelect<false> | LandingPageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -378,6 +382,240 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "landing-page".
+ */
+export interface LandingPage {
+  id: number;
+  /**
+   * Landing page header layout
+   */
+  'header-layout': {
+    logos: {
+      type: 'icon' | 'text';
+      text?: string | null;
+      image?: (number | null) | Image;
+    };
+    nav: {
+      type?: ('url' | 'hash') | null;
+      label: string;
+      url?: string | null;
+      hash?: string | null;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Landing page layout
+   */
+  'page-layout'?: {
+    layouts?:
+      | (
+          | {
+              type?: 'marquee-hero' | null;
+              marqueetext?:
+                | {
+                    text?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              withimage?: boolean | null;
+              image?: (number | null) | Image;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'hero';
+            }
+          | {
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'about';
+            }
+          | {
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'techstack';
+            }
+          | {
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'showcase';
+            }
+          | {
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'contact';
+            }
+        )[]
+      | null;
+  };
+  /**
+   * The default metadata for the landing page
+   */
+  metadata: {
+    /**
+     * Page title and description
+     */
+    page: {
+      title: string;
+      description: string;
+      icon?: (number | null) | Image;
+    };
+    /**
+     * Open graph metadata
+     */
+    og: {
+      /**
+       * The headline of the page as you want it displayed in the social preview, tag property: og:title
+       */
+      title: string;
+      /**
+       * A short summary or teaser text describing the page content, tag property: og:description
+       */
+      description: string;
+      /**
+       * The nature of your content (e.g: website, article, book, profile), tag property: og:title
+       */
+      type: string;
+      /**
+       * The permanent canonical URL used as the base identifier for the object, tag property: og:title
+       */
+      url: string;
+      /**
+       * The overall name of the website, tag property: og:site_name
+       */
+      site_name: string;
+      /**
+       * The URL of the visual banner or thumbnail image (recommended size is 1200 x 630 pixels), tag property: og:image
+       */
+      image: number | Image;
+    };
+  };
+  /**
+   * List of sociall media platform link
+   */
+  'social-link'?: {
+    links?:
+      | {
+          /**
+           * Used to show on frontend as label
+           */
+          label?: string | null;
+          url?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "landing-page_select".
+ */
+export interface LandingPageSelect<T extends boolean = true> {
+  'header-layout'?:
+    | T
+    | {
+        logos?:
+          | T
+          | {
+              type?: T;
+              text?: T;
+              image?: T;
+            };
+        nav?:
+          | T
+          | {
+              type?: T;
+              label?: T;
+              url?: T;
+              hash?: T;
+              id?: T;
+            };
+      };
+  'page-layout'?:
+    | T
+    | {
+        layouts?:
+          | T
+          | {
+              hero?:
+                | T
+                | {
+                    type?: T;
+                    marqueetext?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    withimage?: T;
+                    image?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              about?:
+                | T
+                | {
+                    id?: T;
+                    blockName?: T;
+                  };
+              techstack?:
+                | T
+                | {
+                    id?: T;
+                    blockName?: T;
+                  };
+              showcase?:
+                | T
+                | {
+                    id?: T;
+                    blockName?: T;
+                  };
+              contact?:
+                | T
+                | {
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+      };
+  metadata?:
+    | T
+    | {
+        page?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              icon?: T;
+            };
+        og?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              type?: T;
+              url?: T;
+              site_name?: T;
+              image?: T;
+            };
+      };
+  'social-link'?:
+    | T
+    | {
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -5,13 +5,24 @@ import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button
 import { NoiseTexture } from "@/components/ui/noise-texture";
 import { RippleButton } from "@/components/ui/ripple-button";
 import { SectionHeading } from "@/components/ui/typography";
-import { CONTACT_LIST } from "@/config/constants";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
+export interface ContactSectionProps {
+	socialLinks: SocialLink[];
+}
+
+import { useLandingData } from "../../hooks/use-landing-data";
+import { filterSocialLinks } from "../../lib/utils";
+import { type SocialLink } from "../../types";
 import { ContactList } from "./contact-list";
 
 export const ContactSection = () => {
+	const { liveData } = useLandingData();
 	const isDesktop = useMediaQuery("(min-width: 768px)");
+
+	const socialLinks = filterSocialLinks(liveData.data);
+
+	const email = socialLinks.find((v) => v.label.toLowerCase() === "email");
 
 	return (
 		<div className="relative flex size-full items-center justify-center overflow-hidden rounded-xl px-4 md:px-0">
@@ -29,17 +40,19 @@ export const ContactSection = () => {
 				/>
 
 				<div className="flex flex-col items-center gap-y-6">
-					<div className="font-display flex items-center justify-center gap-x-2 tracking-[-0.06em]">
-						<a href={CONTACT_LIST.get("Email")} target="_blank" rel="noopener">
-							<RippleButton
-								rippleColor="var(--color-b-primary)"
-								className="border-foreground/20 bg-muted text-foreground hover:bg-muted/50 h-14 w-38 border-[0.1px] shadow-sm transition-colors duration-400"
-							>
-								<HyperText className="px-4 text-base font-semibold">
-									Mail Me
-								</HyperText>
-							</RippleButton>
-						</a>
+					<div className="font-display flex flex-col items-center justify-center gap-y-2 tracking-[-0.06em] md:flex-row md:gap-x-2 md:gap-y-0">
+						{email && (
+							<a href={email.url} target="_blank" rel="noopener">
+								<RippleButton
+									rippleColor="var(--color-b-primary)"
+									className="border-foreground/20 bg-muted text-foreground hover:bg-muted/50 h-14 w-38 border-[0.1px] shadow-sm transition-colors duration-400"
+								>
+									<HyperText className="px-4 text-base font-semibold">
+										Mail Me
+									</HyperText>
+								</RippleButton>
+							</a>
+						)}
 
 						<a href="/resume.pdf" target="_blank" rel="noopener">
 							<InteractiveHoverButton className="border-foreground/20 h-14 w-38 rounded-lg border-[0.1px] text-sm font-semibold shadow-sm">
@@ -50,11 +63,7 @@ export const ContactSection = () => {
 				</div>
 
 				<ClientOnly>
-					{isDesktop && (
-						<div className="font-display text-muted-foreground mt-30 hidden w-full max-w-3xl items-center justify-between font-bold tracking-[-0.06em] md:flex">
-							<ContactList />
-						</div>
-					)}
+					{isDesktop && <ContactList socialLinks={socialLinks} />}
 				</ClientOnly>
 			</div>
 		</div>

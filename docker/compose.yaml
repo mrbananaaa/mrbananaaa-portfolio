@@ -1,0 +1,12 @@
+services:
+  cms:
+    build:
+      context: .
+      dockerfile: docker/cms.Dockerfile
+    init: true
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    init: true

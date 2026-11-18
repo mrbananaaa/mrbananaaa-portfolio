@@ -3,9 +3,14 @@ import * as z from "zod";
 
 export const env = createEnv({
 	server: {
-		// DATABASE_URL: z.url(),
-		// OPEN_AI_API_KEY: z.string().min(1),
-		NODE_ENV: z.enum(["development", "production", "test"]),
+		NODE_ENV: z
+			.enum(["development", "production", "test"])
+			.default("development"),
+
+		// WARN: Development usage only
+		PAYLOAD_ADMIN_EMAIL: z.email(),
+		PAYLOAD_ADMIN_USERNAME: z.string(),
+		PAYLOAD_ADMIN_PASSWORD: z.string(),
 	},
 	client: {
 		// NEXT_PUBLIC_PUBLISHABLE_KEY: z.string().min(1),

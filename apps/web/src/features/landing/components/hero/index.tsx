@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { Marquee } from "@/components/ui/marquee";
 import { Logo } from "@/components/ui/mrbananaaa-logo";
 
+export { MarqueeHero } from "./marquee-hero";
+
 const rows = [
 	{
 		id: crypto.randomUUID(),
@@ -37,8 +39,8 @@ const MarqueeList = () => {
 						key={`top-${row.id}`}
 						text={row.text}
 						reverse={row.reverse}
-						loops={2}
-						copies={6} // ← bump for wide desktop if the edge opens up
+						loops={1}
+						copies={8} // ← bump for wide desktop if the edge opens up
 					/>
 				);
 			})}
@@ -83,14 +85,16 @@ export const HeroSection = () => {
 					</div>
 				</div>
 
-				{/* <div className="z-15 col-start-1 row-start-1 h-full min-h-0 w-full min-w-0 overflow-hidden bg-foreground/20" /> */}
+				{/* <div className="bg-foreground/20 z-15 col-start-1 row-start-1 size-full min-h-0 min-w-0 overflow-hidden" /> */}
 
 				{/* FG */}
 				<div className="relative z-20 col-start-1 row-start-1 flex size-full items-center justify-center overflow-hidden">
-					<div className="absolute inset-0 w-full place-self-center">
-						<div className="mx-auto flex h-52 max-w-sm items-center overflow-hidden sm:max-w-lg md:h-40 md:max-w-3xl lg:h-52">
-							<div className="border-primary flex items-center justify-center overflow-hidden rounded-full border-[1.5px] p-3">
-								<AnimatedLogo />
+					<div className="absolute inset-0 size-full place-self-center">
+						<div className="mx-auto flex size-full items-center justify-center overflow-hidden">
+							<div className="flex h-[calc(1/2.8*100%)] max-w-sm items-center overflow-hidden sm:max-w-lg md:h-[calc(1/2.5*100%)] md:w-full">
+								<div className="border-primary rounded-full border-[1.5px] p-3">
+									<AnimatedLogo />
+								</div>
 							</div>
 						</div>
 					</div>

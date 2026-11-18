@@ -2,11 +2,15 @@ import { type CollectionConfig } from "payload";
 
 import { isProd } from "@/env";
 
+import { anyone } from "../users/access";
+
 // TODO: ACCESS CONTROL
 
 export const Images: CollectionConfig = {
 	slug: "images",
-	access: {},
+	access: {
+		read: anyone,
+	},
 	admin: {
 		group: "Media",
 	},

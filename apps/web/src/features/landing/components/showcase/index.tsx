@@ -21,8 +21,8 @@ export const ShowcaseSection = () => {
 						>
 							{showcase.map(({ title, desc, url }) => (
 								<ShowcaseCard
-									to="/showcase"
-									target="_blank"
+									to="/showcase/$slug"
+									params={{ slug: crypto.randomUUID() }}
 									key={title}
 									title={title}
 									desc={desc}

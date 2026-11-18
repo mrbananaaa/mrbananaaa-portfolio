@@ -1,25 +1,33 @@
 {
   auto_https off
+
+  # Keep the admin API available locally
+  admin localhost:2019
+
+  # Structured logs
+  log {
+    output stdout
+    format json
+  }
 }
 
-:80 {
-  encode gzip zstd
+{$DOMAIN::80} {
+  encode zstd gzip
 
-  @cms {
-    path /cms /cms/*
-  }
+  header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
 
-  handle {$LANDING_DEBUG} {
-    respond "hello on /landing"
-  }
-
+  @cms path /cms /cms/*
   handle @cms {
-    reverse_proxy {$PAYLOAD_UPSTREAM}
-  }
+		reverse_proxy {$CMS_UPSTREAM}:{$CMS_PORT}
+	}
 
   handle {
-    reverse_proxy {$LANDING_UPSTREAM} {
-      header_up X-Accel-Buffering "no"
-    }
-  }
+		reverse_proxy {$LANDING_UPSTREAM}:{$LANDING_PORT} {
+			header_up X-Accel-Buffering "no"
+		}
+	}
 }

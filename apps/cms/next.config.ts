@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(__filename);
 
 const railwayDevOrigin = process.env.RAILWAY_DEV_ORIGIN ?? "";
+const isStandalone = process.env.NEXT_OUTPUT_STANDALONE === "true";
 
 const nextConfig: NextConfig = {
 	images: {
@@ -42,6 +43,8 @@ const nextConfig: NextConfig = {
 			// },
 		];
 	},
+	output: isStandalone ? "standalone" : undefined,
+	outputFileTracingRoot: path.resolve(__dirname, "../../"),
 };
 
 export default withPayload(nextConfig, { devBundleServerPackages: false });

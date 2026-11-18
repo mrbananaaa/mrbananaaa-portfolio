@@ -1,1 +1,3 @@
 @import "@repo/ui/globals.css";
+@import "lenis/dist/lenis.css";
+@plugin "tailwindcss-debug-screens";

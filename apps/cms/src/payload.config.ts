@@ -8,8 +8,12 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { Media } from "./collections/Media";
+import { env } from "./env";
+import { logger } from "./lib/logger";
 import { Images } from "./payload/collections/images";
 import { Users } from "./payload/collections/users";
+import { LandingPage } from "./payload/globals/landing";
+import { seed } from "./seed";
 
 declare module "payload" {
 	export interface GeneratedTypes extends Config {}
@@ -26,6 +30,7 @@ export default buildConfig({
 		},
 	},
 	collections: [Users, Media, Images],
+	globals: [LandingPage],
 	editor: lexicalEditor(),
 	secret: process.env.PAYLOAD_SECRET || "",
 	typescript: {
@@ -35,6 +40,9 @@ export default buildConfig({
 		),
 		declare: false,
 	},
+	// WARN: NEED TO CHANGE
+	cors: ["https://dev.banana.com"],
+	csrf: ["https://dev.banana.com"],
 	db: sqliteAdapter({
 		client: {
 			url: process.env.DATABASE_URL || "",
@@ -42,4 +50,18 @@ export default buildConfig({
 	}),
 	sharp,
 	plugins: [],
+	onInit: async (payload) => {
+		if (env.NODE_ENV !== "production") {
+			try {
+				await seed(payload);
+			} catch (e) {
+				payload.logger.error({
+					e,
+					msg: "Fatal error during Payload onInit. Exiting...",
+				});
+				process.exit(1);
+			}
+		}
+	},
+	logger,
 });

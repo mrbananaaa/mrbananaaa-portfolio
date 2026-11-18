@@ -29,3 +29,27 @@ export const SectionHeading = ({
 		</div>
 	);
 };
+
+interface SidebarHeadingProps extends React.ComponentProps<"h2"> {
+	children: React.ReactNode;
+}
+
+export const SidebarHeading = ({
+	children,
+	className,
+	...props
+}: SidebarHeadingProps) => {
+	return (
+		<Reveal>
+			<h2
+				{...props}
+				className={cn(
+					"font-display text-lg font-semibold tracking-[-0.04em]",
+					className,
+				)}
+			>
+				{children}
+			</h2>
+		</Reveal>
+	);
+};
