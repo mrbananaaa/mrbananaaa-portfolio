@@ -20,6 +20,7 @@ catalog:
   '@gsap/react': ^2.1.2
   '@icons-pack/react-simple-icons': ^13.15.1
   '@payloadcms/live-preview-react': ^3.93.0
+  '@payloadcms/richtext-lexical': 3.92.0
   '@payloadcms/sdk': ^3.92.1
   '@t3-oss/env-nextjs': ^0.13.11
   embla-carousel: 9.0.0-rc04

@@ -7,10 +7,12 @@ import { type Config } from "@repo/types/payload-types";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
-import { Media } from "./collections/Media";
 import { env } from "./env";
 import { logger } from "./lib/logger";
+import { Categories } from "./payload/collections/categories";
 import { Images } from "./payload/collections/images";
+import { Projects } from "./payload/collections/projects";
+import { Technologies } from "./payload/collections/technologies";
 import { Users } from "./payload/collections/users";
 import { LandingPage } from "./payload/globals/landing";
 import { seed } from "./seed";
@@ -29,7 +31,7 @@ export default buildConfig({
 			baseDir: path.resolve(dirname),
 		},
 	},
-	collections: [Users, Media, Images],
+	collections: [Users, Images, Categories, Technologies, Projects],
 	globals: [LandingPage],
 	editor: lexicalEditor(),
 	secret: process.env.PAYLOAD_SECRET || "",

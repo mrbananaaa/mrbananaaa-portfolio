@@ -18,7 +18,9 @@ const config = defineConfig(({ mode }) => {
 	const env = getConfigEnv(fullEnv);
 
 	return {
-		resolve: { tsconfigPaths: true },
+		resolve: {
+			tsconfigPaths: true,
+		},
 		plugins: [
 			devtools(),
 			nitro({ rollupConfig: { external: [/^@sentry\//] } }),

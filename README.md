@@ -36,9 +36,9 @@ TODO: configure this for vscode too
 - cms
     - need to know where the landing for live preview
 
-## Showcase case studies
+## Project showcase
 
-The static example at `apps/web/src/routes/showcase/index.tsx` demonstrates the
+The static example at `apps/web/src/routes/showcase/static.tsx` demonstrates the
 shape of a reusable project detail page. It is intentionally an example, not a
 claim about every project in the portfolio.
 

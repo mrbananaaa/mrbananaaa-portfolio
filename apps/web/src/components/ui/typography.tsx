@@ -40,16 +40,14 @@ export const SidebarHeading = ({
 	...props
 }: SidebarHeadingProps) => {
 	return (
-		<Reveal>
-			<h2
-				{...props}
-				className={cn(
-					"font-display text-lg font-semibold tracking-[-0.04em]",
-					className,
-				)}
-			>
-				{children}
-			</h2>
-		</Reveal>
+		<h2
+			{...props}
+			className={cn(
+				"font-display text-lg font-semibold tracking-[-0.04em]",
+				className,
+			)}
+		>
+			{children}
+		</h2>
 	);
 };

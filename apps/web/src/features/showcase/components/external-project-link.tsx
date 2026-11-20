@@ -17,7 +17,7 @@ export const ExternalProjectLink = ({
 			target="_blank"
 			rel="noopener"
 			className={cn(
-				"text-primary inline-flex w-fit items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline",
+				"inline-flex w-fit items-center gap-x-2 text-sm font-medium text-slate-500 underline-offset-4 hover:underline",
 				className,
 			)}
 		>
