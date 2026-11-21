@@ -4,7 +4,7 @@ import { cn } from "cn";
 import gsap from "gsap";
 import { useRef } from "react";
 
-import { WebsiteThumbnail } from "./website-thumbnail";
+import { WebsiteThumbnail } from "@/components/ui/website-thumbnail";
 
 interface ShowcaseCard extends LinkComponentProps {
 	title: string;

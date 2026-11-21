@@ -1,10 +1,23 @@
+import { type Image, type Project } from "@repo/types/payload-types";
+
 import { Carousel } from "@/components/ui/carousel";
 import { SectionHeading } from "@/components/ui/typography";
+import { isPopupulated } from "@/lib/cms";
 
+import { type BlockType } from "../payload-blocks/types";
 import { showcase } from "./constants";
 import { ShowcaseCard } from "./showcase-card";
 
-export const ShowcaseSection = () => {
+type ShowcaseBlockType = BlockType<"showcase">;
+
+interface ShowcaseSectionProps extends Pick<ShowcaseBlockType, "showcases"> {}
+
+export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
+	const projectShowcases =
+		showcases?.filter((v) => isPopupulated<Project>(v)) ?? [];
+
+	console.log("project showcase", projectShowcases);
+
 	return (
 		<div className="flex size-full items-center justify-center">
 			<div className="flex w-full flex-col">
@@ -19,14 +32,14 @@ export const ShowcaseSection = () => {
 							className="rounded-lg p-0.5"
 							options={{ startSnap: 0, align: "center", dragFree: true }}
 						>
-							{showcase.map(({ title, desc, url }) => (
+							{projectShowcases.map(({ id, metadata, hero, slug }) => (
 								<ShowcaseCard
 									to="/showcase/$slug"
-									params={{ slug: crypto.randomUUID() }}
-									key={title}
-									title={title}
-									desc={desc}
-									thumbnailUrl={url}
+									params={{ slug: slug ?? "not-found" }}
+									key={id}
+									title={hero?.title ?? "title"}
+									desc={metadata?.summary ?? "summary"}
+									thumbnailUrl={(metadata?.thumbnail as Image)?.url ?? "url"}
 									className="carousel-item"
 								/>
 							))}

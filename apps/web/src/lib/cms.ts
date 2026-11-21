@@ -1,5 +1,6 @@
 import { PayloadSDK } from "@payloadcms/sdk";
-import { type Config } from "@repo/types/payload-types";
+// biome-ignore lint/style/useImportType: incase of something wrong if the bundler checking the whole things when using inline type import
+import type { Config } from "@repo/types/payload-types";
 
 import { env } from "@/config/env";
 

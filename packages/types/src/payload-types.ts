@@ -300,10 +300,21 @@ export interface Project {
     detail?:
       | {
           title?: string | null;
-          problem?: string | null;
-          implementation?: string | null;
-          decision?: string | null;
-          result?: string | null;
+          content?: {
+            root: {
+              type: string;
+              children: {
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          } | null;
           id?: string | null;
         }[]
       | null;
@@ -535,10 +546,7 @@ export interface ProjectsSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
-              problem?: T;
-              implementation?: T;
-              decision?: T;
-              result?: T;
+              content?: T;
               id?: T;
             };
         features?:
@@ -676,6 +684,7 @@ export interface LandingPage {
               blockType: 'techstack';
             }
           | {
+              showcases?: (number | Project)[] | null;
               id?: string | null;
               blockName?: string | null;
               blockType: 'showcase';
@@ -809,6 +818,7 @@ export interface LandingPageSelect<T extends boolean = true> {
               showcase?:
                 | T
                 | {
+                    showcases?: T;
                     id?: T;
                     blockName?: T;
                   };

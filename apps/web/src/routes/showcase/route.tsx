@@ -1,13 +1,22 @@
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 
+import { ErrorComponent } from "@/components/ui/error-component";
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { GridContainer } from "@/components/ui/grid/grid-container";
+import { getLandingPageQueryOptions } from "@/features/landing/api/query";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/showcase")({
+	loader: async ({ context }) => {
+		await context.queryClient.query(getLandingPageQueryOptions());
+	},
 	component: RouteComponent,
+	pendingComponent: PendingComponent,
+	errorComponent: ({ error, reset }) => (
+		<ErrorComponent error={error} reset={() => reset()} />
+	),
 });
 
 export const StickyHeader = () => {
@@ -43,12 +52,20 @@ export const StickyHeader = () => {
 
 function RouteComponent() {
 	return (
-		<div className="relative z-10 flex min-h-svh flex-col">
+		<div className="selection:bg-primary selection:text-foreground relative z-10 flex min-h-svh flex-col">
 			<StickyHeader />
 
 			<main className="relative flex-1 py-28">
 				<Outlet />
 			</main>
+		</div>
+	);
+}
+
+function PendingComponent() {
+	return (
+		<div className="flex h-[80svh] w-screen items-center justify-center">
+			<Loader2 className="text-primary size-24 animate-spin" />
 		</div>
 	);
 }

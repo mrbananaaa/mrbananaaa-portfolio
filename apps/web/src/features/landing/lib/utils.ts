@@ -9,7 +9,7 @@ import { type LandingPage } from "@repo/types/payload-types";
  * @returns SocialLink[]
  */
 export const filterSocialLinks = (landingPageData?: LandingPage) => {
-	return (landingPageData?.["social-link"]?.links ?? []).flatMap((item) => {
+	return (landingPageData?.["social-link"]?.links ?? []).flatMap((item, i) => {
 		if (!item?.label || !item?.url) {
 			return [];
 		}
@@ -19,7 +19,7 @@ export const filterSocialLinks = (landingPageData?: LandingPage) => {
 				label: item.label,
 				url: item.url,
 				// Only include 'id' if it is a valid string
-				...(item.id ? { id: item.id } : { id: "" }),
+				...(item.id ? { id: item.id } : { id: `${i}` }),
 			},
 		];
 	});

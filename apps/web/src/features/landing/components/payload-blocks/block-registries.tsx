@@ -53,9 +53,10 @@ export const blockComponents: BlockComponentMap = {
 	showcase: lazyLoad(
 		() =>
 			import("@/features/landing/components/showcase").then(
-				(mod) => (_payloadProps: BlockType<"showcase">) => (
-					<mod.ShowcaseSection />
-				),
+				(mod) =>
+					({ showcases }: BlockType<"showcase">) => (
+						<mod.ShowcaseSection showcases={showcases} />
+					),
 			),
 		{ fallback: <SectionSkeleton />, name: "ShowcaseBlock" },
 	),

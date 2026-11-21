@@ -33,20 +33,8 @@ export const ContentFields: Field[] = [
 				name: "title",
 			},
 			{
-				type: "textarea",
-				name: "problem",
-			},
-			{
-				type: "textarea",
-				name: "implementation",
-			},
-			{
-				type: "textarea",
-				name: "decision",
-			},
-			{
-				type: "textarea",
-				name: "result",
+				type: "richText",
+				name: "content",
 			},
 		],
 	},

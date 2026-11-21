@@ -23,6 +23,7 @@ catalog:
   '@payloadcms/richtext-lexical': 3.92.0
   '@payloadcms/sdk': ^3.92.1
   '@t3-oss/env-nextjs': ^0.13.11
+  '@tailwindcss/typography': ^0.5.16
   embla-carousel: 9.0.0-rc04
   embla-carousel-auto-scroll: 9.0.0-rc04
   embla-carousel-react: 9.0.0-rc04

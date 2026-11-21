@@ -1,4 +1,8 @@
-import { type Project, type Technology } from "@repo/types/payload-types";
+import {
+	type Image,
+	type Project,
+	type Technology,
+} from "@repo/types/payload-types";
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
@@ -25,9 +29,15 @@ export const SidebarSection = ({
 	className,
 	...props
 }: SidebarSectionProps) => {
+	const projectMediaImages =
+		media?.images?.filter((v) => isPopupulated<Image>(v)) ?? [];
+
 	return (
-		<aside {...props} className={cn("flex w-1/4 flex-col gap-y-10", className)}>
-			<div className="flex flex-col gap-y-3">
+		<aside
+			{...props}
+			className={cn("flex flex-col gap-y-10 md:w-1/4", className)}
+		>
+			<div className="flex flex-col gap-y-6">
 				<SidebarHeading>Technology</SidebarHeading>
 
 				<ul className="text-muted-foreground flex flex-wrap gap-2 text-sm">
@@ -44,7 +54,7 @@ export const SidebarSection = ({
 				</ul>
 			</div>
 
-			<div className="flex flex-col gap-y-3">
+			<div className="flex flex-col gap-y-6">
 				<SidebarHeading>Links and Media</SidebarHeading>
 
 				<ul className="flex flex-col gap-y-2 pl-2 text-sm font-medium tracking-[-0.04em] capitalize">
@@ -65,6 +75,26 @@ export const SidebarSection = ({
 							<ArrowUpRight aria-hidden="true" size={12} />
 						</li>
 					))}
+				</ul>
+
+				<ul className="flex flex-col gap-y-2 pl-2 text-sm font-medium tracking-[-0.04em]">
+					{projectMediaImages.slice(0, 3).map(({ id, url, alt }) => (
+						<li key={id}>
+							<div className="border-muted-foreground/20 w-full overflow-hidden rounded-md border shadow-sm">
+								<img
+									src={url ?? ""}
+									alt={alt}
+									className="size-full object-cover"
+								/>
+							</div>
+						</li>
+					))}
+
+					{projectMediaImages.length > 3 ? (
+						<span className="text-muted-foreground cursor-default pl-1 text-sm">
+							See more on top
+						</span>
+					) : null}
 				</ul>
 			</div>
 		</aside>
