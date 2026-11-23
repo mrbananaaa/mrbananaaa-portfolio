@@ -1,0 +1,35 @@
+services:
+  cms:
+    environment:
+      NODE_ENV: test
+      DATABASE_URL: file:./.db
+      PAYLOAD_SECRET: REDACTED_SECRET
+      PAYLOAD_ADMIN_EMAIL: mailme.mrbananaaaid@gmail.com
+      PAYLOAD_ADMIN_USERNAME: mrbananaaa
+      PAYLOAD_ADMIN_PASSWORD: "REDACTED_SECRET"
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'cms...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter cms test
+
+  web:
+    environment:
+      NODE_ENV: test
+      UPSTREAM_URL: https://dev.banana.com
+      UPSTREAM_DEV_URL: https://dev.banana.com
+      CMS_INTERNAL_URL: http://caddy:80/cms
+      VITE_SITE_PUBLIC_URL: https://dev.banana.com
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'web...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter web test -v

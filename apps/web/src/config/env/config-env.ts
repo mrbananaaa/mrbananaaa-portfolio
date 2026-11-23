@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const sharedSchema = {
 	NODE_ENV: z
-		.enum(["production", "development", "testing"])
+		.enum(["production", "development", "test"])
 		.default("development"),
 	UPSTREAM_URL: z.httpUrl(),
 };
