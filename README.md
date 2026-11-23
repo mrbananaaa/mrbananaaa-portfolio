@@ -36,6 +36,82 @@ TODO: configure this for vscode too
 - cms
     - need to know where the landing for live preview
 
+## Testing guide
+
+### Philosophy
+
+Test behavior at the boundary where it can regress: web data/relationship
+helpers and user-visible showcase interactions, plus CMS access rules and
+Payload-backed reads. Prefer focused semantic assertions over snapshots,
+implementation details, or generated Payload types. Use typecheck, lint, and
+build as contract checks for packages and generated artifacts that do not have
+meaningful runtime behavior.
+
+### Web tests
+
+`apps/web` uses Vitest with a jsdom environment and React Testing Library for
+component interactions. Tests live beside the source as
+`*.test.ts` or `*.test.tsx` files and run with:
+
+```text
+pnpm --filter web test
+```
+
+The current suite covers social-link filtering, populated CMS relationships,
+and the showcase gallery's live-preview/image selection behavior. Use semantic
+roles, labels, and titles when adding UI coverage; do not assert Tailwind
+class lists unless the class itself is the behavior under test.
+
+### CMS tests
+
+`apps/cms` keeps Vitest integration tests under `tests/int` and Playwright
+browser tests under `tests/e2e`:
+
+```text
+pnpm --filter cms test:int
+pnpm --filter cms test:e2e
+pnpm test
+```
+
+`pnpm test` runs the repository's web unit/component suite and CMS integration
+suite. Playwright starts the CMS dev server through its configured
+`webServer`; run `test:e2e` separately when browser coverage is needed.
+
+CMS integration tests use the local SQLite database. Vitest supplies safe test
+defaults for the Payload secret, admin seed credentials, and
+`DATABASE_URL=file:./.db`; do not put real credentials in test fixtures.
+Admin E2E tests use `tests/helpers/seedUser.ts` and remove the seeded user in
+cleanup. Keep created records and files isolated and restore any fixtures that
+are intentionally modified by a test.
+
+### What belongs in a test
+
+- Access-control decisions, public/private API behavior, not-found handling,
+  relationship mapping, and interactive state transitions.
+- A small browser smoke test for a critical route or authenticated admin flow.
+- Build/type contracts for generated route trees, Payload types, and shared
+  packages.
+
+Avoid tests for static constants, generated type declarations, incidental
+markup, or placeholder/development-only routes unless they become production
+dependencies.
+
+### CI and troubleshooting
+
+Run `pnpm test`, then the relevant typecheck/build commands before merging.
+For browser coverage, run `pnpm --filter cms test:e2e` with CI configured so
+Playwright uses its single-worker/retry settings.
+
+- If CMS tests fail during environment validation, confirm the Vitest setup is
+  loading and that the local SQLite URL is available.
+- If Payload reports a missing secret, set `PAYLOAD_SECRET` for the process;
+  the test setup provides a non-production default for local runs.
+- If the web build rejects environment variables, provide valid
+  `UPSTREAM_DEV_URL`, `CMS_INTERNAL_URL`, `UPSTREAM_URL`, and
+  `VITE_SITE_PUBLIC_URL` values before running `pnpm --filter web build`.
+- If Playwright cannot connect, ensure the configured CMS dev server port is
+  free and that the `webServer` command can start from `apps/cms`.
+
 ## Project showcase
 
 The static example at `apps/web/src/routes/showcase/static.tsx` demonstrates the

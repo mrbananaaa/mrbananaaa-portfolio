@@ -8,6 +8,7 @@
 	"scripts": {
 		"build": "pnpm run --parallel --filter='./apps/*' build",
 		"dev": "pnpm run --parallel --filter='./apps/**' dev",
+		"test": "pnpm --filter web test && pnpm --filter cms test:int",
 		"typecheck": "pnpm run --parallel typecheck",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
