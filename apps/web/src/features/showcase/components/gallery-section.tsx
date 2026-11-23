@@ -53,7 +53,9 @@ export const GallerySection = ({
 
 				{projectMediaImages.length !== 0 ? (
 					<div className="flex h-full max-h-[55svh] max-w-[40%] flex-wrap justify-center gap-2 overflow-y-scroll p-2">
-						<div className="bg-muted-foreground/20 group flex h-13.5 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-md lg:h-27 lg:w-48">
+						<div
+							className={`bg-muted-foreground/20 group flex h-13.5 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-md lg:h-27 lg:w-48 ${mainSectionType === "livepreview" ? "border-primary border-2" : ""}`}
+						>
 							<button
 								type="button"
 								onClick={() => {
@@ -77,7 +79,7 @@ export const GallerySection = ({
 										setCurrentImage(projectMediaImages[i]);
 										setMainSectionType("image");
 									}}
-									className="group h-13.5 w-24 overflow-hidden rounded-md lg:h-27 lg:w-48"
+									className={`group h-13.5 w-24 overflow-hidden rounded-md lg:h-27 lg:w-48 ${mainSectionType === "image" && currentImage === projectMediaImages[i] ? "border-primary border-2" : ""}`}
 								>
 									<img
 										src={url ?? ""}

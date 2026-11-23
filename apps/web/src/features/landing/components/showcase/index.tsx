@@ -1,4 +1,4 @@
-import { type Image, type Project } from "@repo/types/payload-types";
+import { type Project } from "@repo/types/payload-types";
 
 import { Carousel } from "@/components/ui/carousel";
 import { SectionHeading } from "@/components/ui/typography";
@@ -39,7 +39,7 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 									key={id}
 									title={hero?.title ?? "title"}
 									desc={metadata?.summary ?? "summary"}
-									thumbnailUrl={(metadata?.thumbnail as Image)?.url ?? "url"}
+									thumbnailUrl={hero?.["primary link"] ?? ""}
 									className="carousel-item"
 								/>
 							))}

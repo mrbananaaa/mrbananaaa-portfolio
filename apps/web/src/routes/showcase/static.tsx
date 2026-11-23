@@ -3,9 +3,9 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { GridContainer } from "@/components/ui/grid/grid-container";
+import { WebsiteThumbnail } from "@/components/ui/website-thumbnail";
 import { env } from "@/config/env";
 import { LandingPageLayout } from "@/features/landing/components/landing-layout";
-import { WebsiteThumbnail } from "@/features/landing/components/showcase/website-thumbnail";
 
 export const Route = createFileRoute("/showcase/static")({
 	loader: () => {
