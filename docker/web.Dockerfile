@@ -33,12 +33,6 @@ CMD ["pnpm", "--filter", "web", "dev", "--port", "3000", "--host", "0.0.0.0"]
 
 FROM base AS builder
 
-ENV NODE_ENV=production
-ENV VITE_SITE_PUBLIC_URL=https://dev.banana.com
-ENV UPSTREAM_URL=https://dev.banana.com
-ENV UPSTREAM_DEV_URL=https://dev.banana.com
-ENV CMS_INTERNAL_URL=http://caddy:80/cms
-
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 COPY apps/web/package.json ./apps/web/package.json
@@ -56,9 +50,13 @@ RUN --mount=type=cache,id=shared-pnpm-store,target=/var/cache/pnpm,sharing=locke
 
 COPY . .
 
-RUN pnpm --filter web build
+RUN --mount=type=secret,id=websecrets \
+  set -a && . /run/secrets/websecrets && set +a && \
+  pnpm --filter web build
 
 RUN --mount=type=cache,id=shared-pnpm-store,target=/var/cache/pnpm,sharing=locked \
+  --mount=type=secret,id=websecrets \
+  set -a && . /run/secrets/websecrets && set +a && \
   pnpm --filter web --prod deploy \
     --store-dir=/var/cache/pnpm \
     /prod/web
@@ -70,14 +68,6 @@ RUN --mount=type=cache,id=shared-pnpm-store,target=/var/cache/pnpm,sharing=locke
 FROM node:24-alpine AS runner
 
 RUN apk add --no-cache libc6-compat
-
-ENV NODE_ENV=production
-ENV VITE_SITE_URL=https://dev.banana.com
-ENV UPSTREAM_URL=https://dev.banana.com
-ENV UPSTREAM_DEV_URL=https://dev.banana.com
-ENV CMS_INTERNAL_URL=http://entry-point:80/cms
-ENV PORT=3000
-ENV HOST=0.0.0.0
 
 WORKDIR /app
 

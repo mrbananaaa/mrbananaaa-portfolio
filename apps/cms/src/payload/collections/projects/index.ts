@@ -1,5 +1,7 @@
 import { type CollectionConfig, slugField } from "payload";
 
+import { serverEnv } from "@/config/env";
+
 import { admin, anyone, checkRole } from "../users/access";
 import { ContentFields } from "./content";
 import { HeroFields } from "./hero";
@@ -22,13 +24,12 @@ export const Projects: CollectionConfig = {
 	admin: {
 		useAsTitle: "slug",
 		livePreview: {
-			// TODO: Change with env
 			url: ({ data }) => {
 				if (data?.slug) {
-					return `https://dev.banana.com/showcase/${data.slug}`;
+					return `${serverEnv.LANDING_UPSTREAM_URL}/showcase/${data.slug}`;
 				}
 
-				return `https://dev.banana.com/showcase/static`;
+				return `${serverEnv.LANDING_UPSTREAM_URL}/showcase/not-found`;
 			},
 		},
 	},

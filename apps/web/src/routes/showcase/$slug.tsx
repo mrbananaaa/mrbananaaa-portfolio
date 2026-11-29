@@ -4,7 +4,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { GridContainer } from "@/components/ui/grid/grid-container";
 import { RichTextRender } from "@/components/ui/payload/rich-text";
-import { env } from "@/config/env";
+import { clientEnv } from "@/config/env/env";
 import { getShowcaseQueryOptions } from "@/features/showcase/api/query";
 import { getShowcase } from "@/features/showcase/api/showcase.functions";
 import { DeepDiveSection } from "@/features/showcase/components/deep-dive-section";
@@ -78,7 +78,7 @@ export const Route = createFileRoute("/showcase/$slug")({
 				},
 				{
 					property: "og:url",
-					content: `${env.UPSTREAM_URL}/showcase/${slug}`,
+					content: `${clientEnv.VITE_UPSTREAM_URL}/showcase/${slug}`,
 				},
 
 				{
@@ -87,7 +87,7 @@ export const Route = createFileRoute("/showcase/$slug")({
 				},
 				{
 					name: "twitter:url",
-					content: `${env.UPSTREAM_URL}/showcase/${slug}`,
+					content: `${clientEnv.VITE_UPSTREAM_URL}/showcase/${slug}`,
 				},
 				{
 					name: "twitter:image",

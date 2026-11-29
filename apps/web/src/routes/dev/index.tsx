@@ -23,8 +23,6 @@ function RouteComponent() {
 
 	const pageLayout = liveData.data["page-layout"];
 
-	console.log(pageLayout);
-
 	return (
 		<div className="flex min-h-svh w-svw flex-col items-center justify-center gap-y-20 py-20">
 			<div className="flex min-w-1/3 flex-col gap-y-2 rounded-lg border border-white/50 p-4">

@@ -1,7 +1,7 @@
 import pino, { type LoggerOptions } from "pino";
 import pretty from "pino-pretty";
 
-import { isProd } from "@/env";
+import { isProd } from "@/config/env";
 
 export const pinoOptions: LoggerOptions = {
 	serializers: {

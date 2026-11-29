@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 
 import { ScrollProvider } from "@/components/providers/scroll-provider";
 import { LandingAnimation } from "@/components/ui/landing-animation";
-import { env } from "@/config/env";
+import { clientEnv } from "@/config/env/env";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +46,7 @@ export const LandingPageLayout = ({
 			<div
 				{...props}
 				className={cn(
-					`${env.NODE_ENV !== "production" ? "debug-screens" : ""} relative z-10 flex min-h-svh flex-col`,
+					`${clientEnv.NODE_ENV !== "production" ? "debug-screens" : ""} relative z-10 flex min-h-svh flex-col`,
 				)}
 			>
 				<StickyHeader />

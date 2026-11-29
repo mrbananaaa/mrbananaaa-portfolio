@@ -1,5 +1,6 @@
 import { type GlobalConfig } from "payload";
 
+import { serverEnv } from "@/config/env";
 import { admin, anyone } from "@/payload/collections/users/access";
 
 import { HeaderLayoutFields } from "./header-layout";
@@ -14,9 +15,8 @@ export const LandingPage: GlobalConfig = {
 		update: admin,
 	},
 	admin: {
-		// TODO: Change with env
 		livePreview: {
-			url: "https://dev.banana.com/",
+			url: `${serverEnv.LANDING_UPSTREAM_URL}/`,
 			breakpoints: [
 				{
 					name: "default",

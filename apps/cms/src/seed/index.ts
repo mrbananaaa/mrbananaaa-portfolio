@@ -1,188 +1,106 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-
+import { type Project } from "@repo/types/payload-types";
 import { type Payload } from "payload";
 
-import { env } from "../env";
+import { seedImage } from "./seed-image";
+import {
+	SOCIAL_LINKS,
+	seedHeaderLayout,
+	seedMetadata,
+	seedPageLayout,
+} from "./seed-landing-page-globals";
+import { PROJECT_SEED, seedProject } from "./seed-project";
+import { seedTechnologies } from "./seed-technologies";
+import { seedUser } from "./seed-user";
 
 export const seed = async (payload: Payload) => {
 	payload.logger.info("Seeding data...");
 
-	payload.logger.info("Creating admin user...");
-	// Default admin user
-	const adminUser: {
-		email: string;
-		username: string;
-		password: string;
-		roles: ("user" | "admin")[];
-	} = {
-		email: env.PAYLOAD_ADMIN_EMAIL,
-		username: env.PAYLOAD_ADMIN_USERNAME,
-		password: env.PAYLOAD_ADMIN_PASSWORD,
-		roles: ["admin", "user"],
-	};
+	payload.logger.info("Seeding Users collection...");
+	await seedUser(payload);
 
-	const exist = await payload.find({
-		collection: "users",
-		where: {
-			email: { equals: adminUser.email },
+	// seeding image
+	payload.logger.info("Seeding Images collection...");
+	const images = await seedImage(payload);
+
+	// seeding technologies
+	payload.logger.info("Seeding Technologies collection...");
+	const techs = await seedTechnologies(payload);
+
+	// seeding project
+	payload.logger.info("Seeding Project collection...");
+
+	let portfolioProject: Project;
+	let highcallEpkProject: Project;
+
+	const projectSeed = PROJECT_SEED({
+		portfolio: {
+			images: [
+				images["portfolio-about.png"],
+				images["portfolio-contact.png"],
+				images["portfolio-landing.png"],
+				images["portfolio-showcase.png"],
+				images["portfolio-techstack.png"],
+			],
+			technologies: [
+				techs["Tanstack Start"],
+				techs["Tanstack Router"],
+				techs["Tanstack Query"],
+				techs["Payload CMS"],
+				techs.React,
+				techs.Typescript,
+				techs["Tailwind CSS"],
+				techs.GSAP,
+				techs.PostgreSQL,
+				techs["Cloudflare R2"],
+				techs.Resend,
+			],
+		},
+		highcallepk: {
+			images: [
+				images["highcall-epk-contact.png"],
+				images["highcall-epk-gallery.png"],
+				images["highcall-epk-landing.png"],
+				images["highcall-epk-profile.png"],
+			],
+			technologies: [
+				techs.NextJS,
+				techs["Payload CMS"],
+				techs.React,
+				techs.Typescript,
+				techs["Tailwind CSS"],
+				techs.GSAP,
+				techs.PostgreSQL,
+				techs["Cloudflare R2"],
+				techs.Resend,
+			],
 		},
 	});
 
-	if (exist.docs.length < 1) {
-		await payload.create({
-			collection: "users",
-			data: {
-				email: env.PAYLOAD_ADMIN_EMAIL,
-				username: env.PAYLOAD_ADMIN_USERNAME,
-				password: env.PAYLOAD_ADMIN_PASSWORD,
-				roles: ["admin", "user"],
-			},
-		});
+	try {
+		const { portfolio, highcallepk } = await seedProject(payload, projectSeed);
+		portfolioProject = portfolio;
+		highcallEpkProject = highcallepk;
+	} catch (e) {
+		if (e instanceof Error) {
+			throw new Error("failed to seed Project collection:", e);
+		}
+		throw new Error("failed to seed Project collection: unknown error");
 	}
 
 	// Landing page globals
 	payload.logger.info("Updating landing global...");
 
-	// clean local images upload path
-	const uploadDir = path.resolve(process.cwd(), "images");
-	await fs.rm(uploadDir, { recursive: true, force: true });
-	await fs.mkdir(uploadDir, { recursive: true });
-
-	const imageSeedDir = path.resolve(process.cwd(), "src/seed/images");
-
-	const logoImagePath = path.resolve(
-		process.cwd(),
-		`${imageSeedDir}/logo-dark.svg`,
-	);
-
-	const ogImagePath = path.resolve(
-		process.cwd(),
-		`${imageSeedDir}/static-og.png`,
-	);
-
-	const ogImage = await payload.create({
-		collection: "images",
-		data: {
-			alt: "mrbananaaa websites social image",
-		},
-		filePath: ogImagePath,
-	});
-
-	const logoImage = await payload.create({
-		collection: "images",
-		data: {
-			alt: "mrbananaaa logo",
-		},
-		filePath: logoImagePath,
-	});
-
 	await payload.updateGlobal({
 		slug: "landing-page",
 		data: {
-			"header-layout": {
-				logos: {
-					type: "text",
-					text: "mr. bananaaa",
-					image: logoImage.id,
-				},
-				nav: [
-					{
-						type: "hash",
-						label: "About",
-						hash: "about",
-					},
-					{
-						type: "hash",
-						label: "Stack",
-						hash: "stack",
-					},
-					{
-						type: "hash",
-						label: "Showcase",
-						hash: "showcase",
-					},
-					{
-						type: "hash",
-						label: "Contact",
-						hash: "contact",
-					},
-				],
-			},
-			"page-layout": {
-				layouts: [
-					{
-						blockName: "HeroBlock",
-						blockType: "hero",
-						type: "marquee-hero",
-						marqueetext: [
-							{
-								text: "Passionate Craftsmanship.",
-							},
-							{
-								text: "Where Beauty Meets Simplicity.",
-							},
-						],
-						withimage: true,
-						image: logoImage.id,
-					},
-					{
-						blockName: "AboutBlock",
-						blockType: "about",
-					},
-					{
-						blockName: "StackBlock",
-						blockType: "techstack",
-					},
-					{
-						blockName: "ShowcaseBlock",
-						blockType: "showcase",
-					},
-					{
-						blockName: "ContactBlock",
-						blockType: "contact",
-					},
-				],
-			},
-			metadata: {
-				page: {
-					title: "Devyan Astagiri — Full-Stack Engineer | mrbananaaa",
-					description:
-						"Portfolio of Devyan Dewandaru Astagiri, also known as mrbananaaa, a self-taught full-stack engineer focused on scalable systems, APIs, and modern web applications",
-				},
-				og: {
-					title: "Devyan Dewandaru Astagiri — Full-Stack Engineer",
-					description:
-						"Self-taught full-stack engineer focused on APIs, real-time systems, and scalable web applications.",
-					type: "website",
-					url: "https://dev.banana.com",
-					site_name: "mrbananaaa",
-					image: ogImage.id,
-				},
-			},
+			"header-layout": seedHeaderLayout(images["logo-dark.svg"]),
+			"page-layout": seedPageLayout({
+				heroImage: images["logo-dark.svg"],
+				showcases: [portfolioProject, highcallEpkProject],
+			}),
+			metadata: seedMetadata(images["static-og.png"]),
 			"social-link": {
-				links: [
-					{
-						label: "Github",
-						url: "https://github.com/mrbananaaa",
-					},
-					{
-						label: "Instagram",
-						url: "https://www.instagram.com/mr.bananaaa69",
-					},
-					{
-						label: "WhatsApp",
-						url: "https://wa.me/message/NCWEAPJES7FVK1",
-					},
-					{
-						label: "Threads",
-						url: "https://www.threads.com/@mr.bananaaa69",
-					},
-					{
-						label: "Email",
-						url: "mailto:mailme.mrbananaaaid@gmail.com",
-					},
-				],
+				links: SOCIAL_LINKS,
 			},
 		},
 	});

@@ -1,6 +1,6 @@
 import { type CollectionConfig } from "payload";
 
-import { isProd } from "@/env";
+import { isProd } from "@/config/env";
 
 import { anyone } from "../users/access";
 

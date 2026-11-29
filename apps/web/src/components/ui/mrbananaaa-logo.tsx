@@ -7,7 +7,7 @@ export const Logo = ({ className, ...props }: Logo) => {
 		<img
 			src="/logo-dark.svg"
 			alt="mrbananaaa logo's"
-			className={cn("object-cover", className)}
+			className={cn("object-cover select-none", className)}
 			{...props}
 		/>
 	);

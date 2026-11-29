@@ -35,13 +35,7 @@ FROM base AS builder
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
-ENV DATABASE_URL=file:./.db
-ENV PAYLOAD_SECRET=REDACTED_SECRET
 ENV NEXT_OUTPUT_STANDALONE=true
-# preview usage only
-ENV PAYLOAD_ADMIN_EMAIL=mailme.mrbananaaaid@gmail.com
-ENV PAYLOAD_ADMIN_USERNAME=mrbananaaa
-ENV PAYLOAD_ADMIN_PASSWORD=REDACTED_SECRET
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
@@ -62,7 +56,9 @@ COPY . .
 
 RUN mkdir -p apps/cms/public
 
-RUN pnpm --filter cms build
+RUN --mount=type=secret,id=cmssecrets \
+  set -a && . /run/secrets/cmssecrets && set +a && \
+  pnpm --filter cms build
 
 # -----------------------------------------------
 # Production
@@ -72,14 +68,7 @@ FROM node:24-alpine AS runner
 RUN apk add --no-cache libc6-compat
 
 ENV NODE_ENV=production
-ENV DATABASE_URL=file:./.db
-ENV PAYLOAD_SECRET=REDACTED_SECRET
-ENV PORT=3000
-ENV HOSTNAME=0.0.0.0
-# preview usage only
-ENV PAYLOAD_ADMIN_EMAIL=mailme.mrbananaaaid@gmail.com
-ENV PAYLOAD_ADMIN_USERNAME=mrbananaaa
-ENV PAYLOAD_ADMIN_PASSWORD=REDACTED_SECRET
+ENV NEXT_TELEMETRY_DISABLED=1
 
 WORKDIR /app
 

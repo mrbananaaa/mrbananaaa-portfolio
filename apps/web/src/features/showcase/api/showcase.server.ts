@@ -1,4 +1,4 @@
-import { sdk } from "@/lib/cms";
+import { sdk } from "@/lib/cms/sdk.server";
 
 export async function findProject(slug: string) {
 	const projects = await sdk.find({

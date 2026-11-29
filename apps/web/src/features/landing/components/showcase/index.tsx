@@ -16,8 +16,6 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 	const projectShowcases =
 		showcases?.filter((v) => isPopupulated<Project>(v)) ?? [];
 
-	console.log("project showcase", projectShowcases);
-
 	return (
 		<div className="flex size-full items-center justify-center">
 			<div className="flex w-full flex-col">
@@ -54,6 +52,14 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 							)}
 						</Carousel>
 					</div>
+				</div>
+
+				<div className="text-center">
+					<span className="text-muted-foreground mt-2 box-content block text-center text-xs leading-[80%] tracking-[-0.06em] select-none">
+						<span className="bg-muted">
+							Hint: click on the card to get the showcase details
+						</span>
+					</span>
 				</div>
 			</div>
 		</div>

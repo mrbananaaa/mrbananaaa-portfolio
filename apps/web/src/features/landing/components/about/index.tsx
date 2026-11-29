@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useRef } from "react";
 
-import { MyAvatar } from "./mrbananaaaa-avatar";
+import { MrbananaaaAvatar } from "./mrbananaaaa-avatar";
 
 export const AboutSection = () => {
 	const containerRef = useRef(null);
@@ -65,7 +65,7 @@ export const AboutSection = () => {
 		<div ref={containerRef} className="flex size-full items-center">
 			<div className="flex w-full flex-col items-center gap-y-8 md:flex-row md:gap-x-10 md:gap-y-0 lg:justify-between">
 				<div className="flex-1 md:max-w-lg">
-					<MyAvatar className="size-full" />
+					<MrbananaaaAvatar className="size-full" />
 				</div>
 
 				<div className="flex max-w-lg flex-col space-y-2 md:space-y-4">

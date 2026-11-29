@@ -4,12 +4,11 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { GridContainer } from "@/components/ui/grid/grid-container";
 import { WebsiteThumbnail } from "@/components/ui/website-thumbnail";
-import { env } from "@/config/env";
 import { LandingPageLayout } from "@/features/landing/components/landing-layout";
 
 export const Route = createFileRoute("/showcase/static")({
 	loader: () => {
-		if (env.NODE_ENV === "production") {
+		if (process.env.NODE_ENV === "production") {
 			throw notFound();
 		}
 	},

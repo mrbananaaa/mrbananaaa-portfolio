@@ -7,7 +7,7 @@ import { type Config } from "@repo/types/payload-types";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
-import { env } from "./env";
+import { serverEnv } from "./config/env";
 import { logger } from "./lib/logger";
 import { Categories } from "./payload/collections/categories";
 import { Images } from "./payload/collections/images";
@@ -34,7 +34,7 @@ export default buildConfig({
 	collections: [Users, Images, Categories, Technologies, Projects],
 	globals: [LandingPage],
 	editor: lexicalEditor(),
-	secret: process.env.PAYLOAD_SECRET || "",
+	secret: serverEnv.PAYLOAD_SECRET,
 	typescript: {
 		outputFile: path.resolve(
 			dirname,
@@ -42,18 +42,17 @@ export default buildConfig({
 		),
 		declare: false,
 	},
-	// WARN: NEED TO CHANGE
-	cors: ["https://dev.banana.com"],
-	csrf: ["https://dev.banana.com"],
+	cors: [serverEnv.LANDING_UPSTREAM_URL],
+	csrf: [serverEnv.LANDING_UPSTREAM_URL],
 	db: sqliteAdapter({
 		client: {
-			url: process.env.DATABASE_URL || "",
+			url: serverEnv.DATABASE_URL,
 		},
 	}),
 	sharp,
 	plugins: [],
 	onInit: async (payload) => {
-		if (env.NODE_ENV !== "production") {
+		if (serverEnv.SEED_DB) {
 			try {
 				await seed(payload);
 			} catch (e) {
