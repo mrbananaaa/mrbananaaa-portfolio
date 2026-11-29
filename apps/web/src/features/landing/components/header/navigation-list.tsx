@@ -12,6 +12,7 @@ type NavItem = NonNullable<Navigations>[number];
 
 interface NavigationListProps extends React.ComponentProps<"ul"> {
 	navItems: Navigations;
+	onNavigate?: () => void;
 }
 
 // Separate tiny wrapper so `isActive` is a real prop (not a render-prop hook violation)
@@ -92,6 +93,7 @@ const NavigationItem = ({ item, onNavigate }: NavigationItemProps) => {
 export const NavigationList = ({
 	navItems,
 	className,
+	onNavigate,
 	...props
 }: NavigationListProps) => {
 	const { navigateTo } = useHashNavigation();
@@ -102,6 +104,7 @@ export const NavigationList = ({
 	) => {
 		e.preventDefault();
 		navigateTo(hash);
+		onNavigate?.();
 	};
 
 	return (

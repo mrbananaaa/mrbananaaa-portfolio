@@ -20,4 +20,5 @@ export interface ServerEnv extends SharedEnv {
 
 export interface ClientEnv extends SharedEnv {
 	VITE_UPSTREAM_URL: string;
+	VITE_SITE_URL: string;
 }

@@ -15,6 +15,7 @@ export const HamburgerButton = ({
 	defaultIsOpen = false,
 	onClick,
 	className,
+	"aria-label": ariaLabel = "Toggle Menu",
 	...props
 }: HamburgerButton) => {
 	const [isOpen, setIsOpen] = useState(defaultIsOpen);
@@ -89,7 +90,7 @@ export const HamburgerButton = ({
 			type="button"
 			className={cn("bg-foreground cursor-pointer rounded-full", className)}
 			onClick={handleChange}
-			aria-label="Toggle Menu"
+			aria-label={ariaLabel}
 		>
 			<svg
 				viewBox="0 0 40 40"

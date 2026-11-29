@@ -10,9 +10,11 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { AppProvider } from "@/components/providers/app-provider";
+import { clientEnv } from "@/config/env/env";
 import { getLandingMetadata } from "@/features/landing/api/landing.functions";
 import { RootErrorComponent } from "@/features/landing/components/error/root-error";
 import { meta } from "@/features/landing/components/metadata";
+import { absolutePublicUrl } from "@/lib/public-url";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
@@ -32,6 +34,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getIte
 export const Route = createRootRouteWithContext<RouterContext>()({
 	loader: () => getLandingMetadata(),
 	head: ({ loaderData }) => {
+		const siteUrl = absolutePublicUrl("/", clientEnv.VITE_SITE_URL);
 		const defaultLinks = [
 			{
 				rel: "stylesheet",
@@ -39,7 +42,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 			},
 			{
 				rel: "canonical",
-				href: "https://dev.banana.com",
+				href: siteUrl,
 			},
 			{
 				rel: "icon",
@@ -55,6 +58,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 		}
 
 		const { page, og } = loaderData;
+		const ogImage = (og.image as Image | null | undefined)?.url;
 
 		return {
 			links: [...defaultLinks],
@@ -64,9 +68,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 				ogTitle: og.title,
 				ogDescription: og.description,
 				ogType: og.type,
-				ogUrl: og.url,
+				ogUrl: siteUrl,
 				ogSiteName: og.site_name,
-				ogImageUrl: (og.image as Image).url ?? "",
+				ogImageUrl: absolutePublicUrl(
+					ogImage || "/static-og.png",
+					clientEnv.VITE_SITE_URL,
+				),
 			}),
 		};
 	},

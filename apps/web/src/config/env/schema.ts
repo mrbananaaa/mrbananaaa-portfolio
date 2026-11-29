@@ -17,4 +17,5 @@ export const serverSchema = {
 
 export const clientSchema = {
 	VITE_UPSTREAM_URL: z.url(),
+	VITE_SITE_URL: z.url().default("https://mrbananaaa.vercel.app"),
 };

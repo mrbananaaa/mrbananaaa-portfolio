@@ -14,6 +14,7 @@ import { HeroSection } from "@/features/showcase/components/hero-section";
 import { SidebarSection } from "@/features/showcase/components/sidebar-section";
 import { useShowcaseData } from "@/features/showcase/hooks/use-showcase-data";
 import { isPopupulated } from "@/lib/cms";
+import { absolutePublicUrl } from "@/lib/public-url";
 
 export const Route = createFileRoute("/showcase/$slug")({
 	loader: async ({ params, context }) => {
@@ -53,6 +54,15 @@ export const Route = createFileRoute("/showcase/$slug")({
 			};
 
 		const { metadata, slug } = loaderData;
+		const pageUrl = absolutePublicUrl(
+			`/showcase/${encodeURIComponent(slug)}`,
+			clientEnv.VITE_SITE_URL,
+		);
+		const thumbnailUrl = (metadata?.thumbnail as Image | null | undefined)?.url;
+		const socialImageUrl = absolutePublicUrl(
+			thumbnailUrl || "/static-og.png",
+			clientEnv.VITE_SITE_URL,
+		);
 
 		return {
 			meta: [
@@ -74,11 +84,11 @@ export const Route = createFileRoute("/showcase/$slug")({
 				},
 				{
 					property: "og:image",
-					content: `${(metadata?.thumbnail as Image)?.url ?? ""}`,
+					content: socialImageUrl,
 				},
 				{
 					property: "og:url",
-					content: `${clientEnv.VITE_UPSTREAM_URL}/showcase/${slug}`,
+					content: pageUrl,
 				},
 
 				{
@@ -87,11 +97,11 @@ export const Route = createFileRoute("/showcase/$slug")({
 				},
 				{
 					name: "twitter:url",
-					content: `${clientEnv.VITE_UPSTREAM_URL}/showcase/${slug}`,
+					content: pageUrl,
 				},
 				{
 					name: "twitter:image",
-					content: `${(metadata?.thumbnail as Image)?.url ?? ""}`,
+					content: socialImageUrl,
 				},
 				{
 					name: "twitter:title",

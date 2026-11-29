@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { useHashNavigation } from "../../hooks/use-hash-navigation";
 import { HeaderLogo } from "./header-logo";
+import { MobileNavigation } from "./mobile-navigation";
 import { NavigationList } from "./navigation-list";
 
 type HeaderDataType = LandingPage["header-layout"];
@@ -47,6 +48,7 @@ export const HeaderComponent = ({ headerData }: HeaderComponentProps) => {
 				className="font-display text-muted-foreground hidden cursor-default gap-6 text-base font-light tracking-tight md:flex"
 				navItems={headerData.nav}
 			/>
+			<MobileNavigation navItems={headerData.nav} />
 		</nav>
 	);
 };
