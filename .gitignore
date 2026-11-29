@@ -34,6 +34,8 @@ Thumbs.db
 .env.development.local
 .env.test.local
 .env.production.local
+.env.staging
+.env.staging.local
 # Keep example files
 !.env.example
 
