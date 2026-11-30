@@ -27,6 +27,7 @@ export const serverSchema = {
 	S3_SECRET: z.base64(),
 	S3_BUCKET: z.string(),
 	S3_ENDPOINT: z.url(),
+	S3_PUBLIC_DOMAIN_URL: z.url(),
 	S3_PUBLIC_DEV_URL: z.url(),
 
 	EMAIL_FROM_ADDRESS: z.email(),

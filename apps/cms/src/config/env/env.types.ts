@@ -21,6 +21,7 @@ export interface ServerEnv extends SharedEnv {
 	S3_SECRET: string;
 	S3_BUCKET: string;
 	S3_ENDPOINT: string;
+	S3_PUBLIC_DOMAIN_URL: string;
 	S3_PUBLIC_DEV_URL: string;
 
 	EMAIL_FROM_ADDRESS: string;

@@ -57,7 +57,7 @@ export default buildConfig({
 	plugins: [
 		storageAdapterConfig({
 			storageUrl: isProd
-				? serverEnv.S3_PUBLIC_DEV_URL
+				? serverEnv.S3_PUBLIC_DOMAIN_URL
 				: serverEnv.S3_PUBLIC_DEV_URL,
 			s3Bucket: serverEnv.S3_BUCKET,
 			s3accessKeyId: serverEnv.S3_ACCESS_KEY_ID,
