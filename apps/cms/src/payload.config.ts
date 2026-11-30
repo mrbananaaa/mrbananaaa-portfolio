@@ -15,6 +15,7 @@ import { Projects } from "./payload/collections/projects";
 import { Technologies } from "./payload/collections/technologies";
 import { Users } from "./payload/collections/users";
 import { dbAdapterConfig } from "./payload/config/postgres-adapter";
+import { emailAdapterConfig } from "./payload/config/resend-adapter";
 import { storageAdapterConfig } from "./payload/config/s3-adapter";
 import { LandingPage } from "./payload/globals/landing";
 import { seed } from "./seed";
@@ -46,6 +47,11 @@ export default buildConfig({
 	},
 	cors: [serverEnv.LANDING_UPSTREAM_URL],
 	csrf: [serverEnv.LANDING_UPSTREAM_URL],
+	email: emailAdapterConfig({
+		defaultFromAddress: serverEnv.EMAIL_FROM_ADDRESS,
+		defaultFromName: serverEnv.EMAIL_FROM_NAME,
+		apiKey: serverEnv.RESEND_API_KEY,
+	}),
 	db: dbAdapterConfig(serverEnv.POSTGRESS_CONNECTION_STRING),
 	sharp,
 	plugins: [
