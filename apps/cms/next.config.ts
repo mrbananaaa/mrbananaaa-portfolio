@@ -31,7 +31,6 @@ const nextConfig: NextConfig = {
 		root: path.resolve(dirname, "../../"),
 	},
 	allowedDevOrigins: [...devOrigin()],
-	basePath: "/cms",
 	output: serverEnv.STANDALONE_BUILD ? "standalone" : undefined,
 	outputFileTracingRoot: path.resolve(__dirname, "../../"),
 };
