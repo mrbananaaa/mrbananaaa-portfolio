@@ -40,8 +40,8 @@ next-env.d.ts
 
 .env
 
-images/
-documents/
+/images/
+/documents/
 
 # Playwright
 node_modules/
