@@ -23,6 +23,10 @@ export interface ServerEnv extends SharedEnv {
 	S3_ENDPOINT: string;
 	S3_PUBLIC_DEV_URL: string;
 
+	EMAIL_FROM_ADDRESS: string;
+	EMAIL_FROM_NAME: string;
+	RESEND_API_KEY: string;
+
 	// INFO: flag
 	SEED_DB: boolean;
 	STANDALONE_BUILD: boolean;

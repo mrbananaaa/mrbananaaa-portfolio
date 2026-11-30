@@ -29,6 +29,10 @@ export const serverSchema = {
 	S3_ENDPOINT: z.url(),
 	S3_PUBLIC_DEV_URL: z.url(),
 
+	EMAIL_FROM_ADDRESS: z.email(),
+	EMAIL_FROM_NAME: z.string(),
+	RESEND_API_KEY: z.string(),
+
 	// INFO: flag
 	SEED_DB: z.stringbool().default(false),
 	STANDALONE_BUILD: z.stringbool().default(false),
