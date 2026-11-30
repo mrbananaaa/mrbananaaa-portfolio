@@ -15,6 +15,14 @@ export interface ServerEnv extends SharedEnv {
 	PAYLOAD_ADMIN_USERNAME: string;
 	PAYLOAD_ADMIN_PASSWORD: string;
 
+	POSTGRESS_CONNECTION_STRING: string;
+
+	S3_ACCESS_KEY_ID: string;
+	S3_SECRET: string;
+	S3_BUCKET: string;
+	S3_ENDPOINT: string;
+	S3_PUBLIC_DEV_URL: string;
+
 	// INFO: flag
 	SEED_DB: boolean;
 	STANDALONE_BUILD: boolean;

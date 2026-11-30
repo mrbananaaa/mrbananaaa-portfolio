@@ -1,7 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { type Config } from "@repo/types/payload-types";
 import { buildConfig } from "payload";
@@ -14,6 +13,7 @@ import { Images } from "./payload/collections/images";
 import { Projects } from "./payload/collections/projects";
 import { Technologies } from "./payload/collections/technologies";
 import { Users } from "./payload/collections/users";
+import { dbAdapterConfig } from "./payload/config/postgres-adapter";
 import { LandingPage } from "./payload/globals/landing";
 import { seed } from "./seed";
 
@@ -44,11 +44,7 @@ export default buildConfig({
 	},
 	cors: [serverEnv.LANDING_UPSTREAM_URL],
 	csrf: [serverEnv.LANDING_UPSTREAM_URL],
-	db: sqliteAdapter({
-		client: {
-			url: serverEnv.DATABASE_URL,
-		},
-	}),
+	db: dbAdapterConfig(serverEnv.POSTGRESS_CONNECTION_STRING),
 	sharp,
 	plugins: [],
 	onInit: async (payload) => {
