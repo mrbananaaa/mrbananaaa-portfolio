@@ -1,0 +1,21 @@
+{
+	"name": "@repo/config",
+	"version": "1.0.0",
+	"description": "",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./typescript/base": "./typescript/base.json",
+		"./typescript/tanstack-start": "./typescript/tanstack-start.json",
+		"./typescript/next": "./typescript/next.json",
+		"./typescript/react-library": "./typescript/react-library.json",
+		"./biome/base": "./biome/base.json",
+		"./biome/tanstack": "./biome/tanstack.json",
+		"./biome/next": "./biome/next.json",
+		"./biome/payload": "./biome/payload.json"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:tooling",
+		"typescript": "catalog:tooling"
+	}
+}

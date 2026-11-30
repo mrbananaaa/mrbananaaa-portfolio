@@ -1,0 +1,44 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+	"root": false,
+	"extends": ["@repo/config/biome/base"],
+	"files": {
+		"includes": ["**/*", "!**/node_modules/*"]
+	},
+	"javascript": {
+		"globals": [
+			"window",
+			"document",
+			"navigator",
+			"location",
+			"localStorage",
+			"sessionStorage",
+			"requestAnimationFrame",
+			"cancelAnimationFrame",
+			"HTMLElement",
+			"Element",
+			"Node",
+			"MutationObserver",
+			"ResizeObserver",
+			"IntersectionObserver",
+			"customElements",
+			"self",
+			"clients",
+			"caches",
+			"skipWaiting",
+			"importScripts"
+		]
+	},
+	"linter": {
+		"domains": {
+			"react": "recommended"
+		},
+		"rules": {
+			"correctness": {
+				"useExhaustiveDependencies": "error",
+				"useHookAtTopLevel": "error",
+				"useJsxKeyInIterable": "error"
+			}
+		}
+	}
+}

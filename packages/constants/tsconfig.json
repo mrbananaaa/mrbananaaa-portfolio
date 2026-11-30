@@ -1,0 +1,17 @@
+{
+  "extends": "@repo/config/typescript/base",
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -1,0 +1,30 @@
+services:
+  cms:
+    environment:
+      NODE_ENV: test
+    env_file:
+      - ./apps/cms/.env.development.local
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'cms...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter cms test
+
+  web:
+    environment:
+      NODE_ENV: test
+    env_file:
+      - ./apps/web/.env.development.local
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'web...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter web test -v

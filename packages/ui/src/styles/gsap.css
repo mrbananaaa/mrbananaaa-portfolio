@@ -1,0 +1,25 @@
+/* Animation related css */
+
+.sliding-bg {
+	background-image: linear-gradient(
+		to left,
+		transparent 50%,
+		var(--color-b-foreground) 50%
+	);
+	/* Make the background double the width so the colored half sits out of view */
+	background-size: 200% 100%;
+	/* Start with the transparent half showing (shifted all the way to the right) */
+	background-position: 0 0;
+}
+
+.sliding-bg-primary {
+	background-image: linear-gradient(
+		to left,
+		transparent 50%,
+		var(--color-b-primary) 50%
+	);
+	/* Make the background double the width so the colored half sits out of view */
+	background-size: 200% 100%;
+	/* Start with the transparent half showing (shifted all the way to the right) */
+	background-position: 0 0;
+}

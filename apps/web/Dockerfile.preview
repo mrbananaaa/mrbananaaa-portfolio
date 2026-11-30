@@ -1,0 +1,18 @@
+FROM node:24-alpine AS base
+
+COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
+
+WORKDIR /app
+
+COPY . .
+
+FROM base AS installer
+
+RUN --mount=type=cache,id=pnpm-store,target=/var/cache/pnpm \
+  pnpm install --store-dir /var/cache/pnpm --frozen-lockfile
+
+RUN pnpm --filter=web build
+
+FROM base AS runner
+ENV NODE_ENV=production

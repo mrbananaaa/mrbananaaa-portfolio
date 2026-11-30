@@ -1,0 +1,54 @@
+services:
+  cms:
+    build:
+      target: runner
+      secrets:
+        - cmssecrets
+    image: portfolio-cms-staging:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+    env_file:
+      - ./apps/cms/.env.staging
+
+  web:
+    build:
+      target: runner
+      secrets:
+        - websecrets
+    image: portfolio-web-staging:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    env_file:
+      - ./apps/web/.env.staging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      CMS_UPSTREAM: cms
+      CMS_PORT: 3000
+      LANDING_UPSTREAM: web
+      LANDING_PORT: 3000
+    volumes:
+      - ./infra/caddy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - cms
+      - web
+
+secrets:
+  websecrets:
+    file: ./apps/web/.env.staging
+  cmssecrets:
+    file: ./apps/cms/.env.staging
+
+volumes:
+  caddy_data:
+  caddy_config:

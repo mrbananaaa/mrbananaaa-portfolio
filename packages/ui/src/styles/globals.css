@@ -1,0 +1,7 @@
+@import "./theme.css";
+@import "./gsap.css";
+@import "./embla-carousel.css";
+@import "./shadcn-ui.css";
+@import "./tailwind-extend.css";
+
+@source "../**/*.{ts,tsx}";

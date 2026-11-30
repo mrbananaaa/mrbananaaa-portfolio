@@ -1,0 +1,22 @@
+{
+	"name": "@repo/types",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./*": {
+			"types": "./src/*.ts",
+			"import": "./src/*.ts",
+			"default": "./src/*.ts"
+		},
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:tooling",
+		"@repo/config": "workspace:*",
+		"typescript": "catalog:tooling"
+	}
+}

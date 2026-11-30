@@ -1,0 +1,121 @@
+# ==============================================================================
+# OS & Editor Files
+# ==============================================================================
+.DS_Store
+.AppleDouble
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vs/
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+*.vcxproj*
+*.sln
+
+# ==============================================================================
+# Environment Variables
+# ==============================================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging
+.env.staging.local
+infra/caddy/.env.caddy.local
+# Keep example files
+!.env.example
+
+# ==============================================================================
+# Dependencies
+# ==============================================================================
+node_modules/
+jspm_packages/
+bower_components/
+.pnp.*
+.pnp.js
+vendor/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ==============================================================================
+# Build Outputs & Artifacts
+# ==============================================================================
+dist/
+build/
+out/
+target/
+bin/
+obj/
+.next/
+.nuxt/
+.output/
+.angular/
+.svelte-kit/
+*.tsbuildinfo
+
+# ==============================================================================
+# Monorepo Tooling Caches (Nx, Turborepo, etc.)
+# ==============================================================================
+.turbo/
+.nx/
+.angular/cache/
+.eslintcache/
+.parcel-cache/
+
+# ==============================================================================
+# Package Manager Specifics (Yarn, pnpm)
+# ==============================================================================
+# Yarn Berry (PnP)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+# pnpm
+pnpm-lock.yaml # Uncomment if you want to ignore lockfiles (not recommended)
+
+# ==============================================================================
+# Testing & Coverage
+# ==============================================================================
+coverage/
+.nyc_output/
+*.lcov
+jest_snapshot/
+
+# ==============================================================================
+# Logs
+# ==============================================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==============================================================================
+# Misc / Temporary
+# ==============================================================================
+.cache/
+.temp/
+.tmp/
+*.bak
+*.backup

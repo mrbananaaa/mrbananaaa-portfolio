@@ -1,0 +1,43 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+	"root": false,
+	"files": {
+		"includes": [
+			"**/src/**/*",
+			"**/next.config.ts",
+			"!payload-types.ts",
+			"!**/payload-types.ts",
+			"!**/app/(payload)/**",
+			"**/package.json"
+		]
+	},
+	"overrides": [
+		{
+			"includes": [
+				"**/payload.config.ts",
+				"**/collections/**",
+				"**/globals/**"
+			],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noExplicitAny": "error"
+					},
+					"complexity": {
+						"noExcessiveCognitiveComplexity": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["**/components/admin/**", "**/admin/**"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"useExhaustiveDependencies": "off"
+					}
+				}
+			}
+		}
+	]
+}

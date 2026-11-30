@@ -1,0 +1,99 @@
+services:
+  cms:
+    build:
+      target: dev
+    image: portfolio-cms-dev:${TAG:-latest}
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    environment:
+      NODE_ENV: development
+    env_file:
+      - ./apps/cms/.env.development.local
+    volumes:
+      - .:/app
+      - cms_root_modules:/app/node_modules
+      - cms_app_modules:/app/apps/cms/node_modules
+      - cms_ui_modules:/app/packages/ui/node_modules
+      - cms_config_modules:/app/packages/config/node_modules
+      - cms_constants_modules:/app/packages/constants/node_modules
+      - cms_types_modules:/app/packages/types/node_modules
+      - pnpm_store:/var/cache/pnpm
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'cms...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter cms dev \
+          --port 3000 \
+          --hostname 0.0.0.0
+
+  web:
+    build:
+      target: dev
+    image: portfolio-web-dev:${TAG:-latest}
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    environment:
+      NODE_ENV: development
+    env_file:
+      - ./apps/web/.env.development.local
+    volumes:
+      - .:/app
+      - web_root_modules:/app/node_modules
+      - web_app_modules:/app/apps/web/node_modules
+      - web_ui_modules:/app/packages/ui/node_modules
+      - web_config_modules:/app/packages/config/node_modules
+      - web_constants_modules:/app/packages/constants/node_modules
+      - web_types_modules:/app/packages/types/node_modules
+      - pnpm_store:/var/cache/pnpm
+    command:
+      - sh
+      - -lc
+      - |
+        pnpm install \
+          --filter 'web...' \
+          --store-dir /var/cache/pnpm \
+          --frozen-lockfile
+        exec pnpm --filter web dev \
+          --port 3000 \
+          --host 0.0.0.0
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      CMS_UPSTREAM: cms
+      CMS_PORT: 3000
+      LANDING_UPSTREAM: web
+      LANDING_PORT: 3000
+    volumes:
+      - ./infra/caddy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - cms
+      - web
+
+volumes:
+  cms_root_modules:
+  cms_app_modules:
+  cms_ui_modules:
+  cms_config_modules:
+  cms_constants_modules:
+  cms_types_modules:
+  web_root_modules:
+  web_app_modules:
+  web_ui_modules:
+  web_config_modules:
+  web_constants_modules:
+  web_types_modules:
+  pnpm_store:
+  caddy_data:
+  caddy_config:

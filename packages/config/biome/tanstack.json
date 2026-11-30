@@ -1,0 +1,85 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+	"root": false,
+	"vcs": {
+		"enabled": false,
+		"clientKind": "git",
+		"useIgnoreFile": false
+	},
+	"files": {
+		"ignoreUnknown": false,
+		"includes": [
+			"**/src/**/*",
+			"**/.vscode/**/*",
+			"**/index.html",
+			"**/vite.config.ts",
+			"**/package.json",
+			"!**/src/routeTree.gen.ts",
+			"**/src/styles.css"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"correctness": {
+				"noChildrenProp": "error",
+				"useExhaustiveDependencies": "warn",
+				"useHookAtTopLevel": "error",
+				"useJsxKeyInIterable": "error"
+			},
+			"security": { "noDangerouslySetInnerHtmlWithChildren": "error" },
+			"style": { "useBlockStatements": "off" },
+			"suspicious": {
+				"noCommentText": "error",
+				"noDuplicateJsxProps": "error",
+				"noUnknownAtRules": "off"
+			},
+			"nursery": {
+				"noTanstackQueryRestDestructuring": "error",
+
+				"noTailwindArbitraryValue": "off",
+				"noTailwindLegacyUtilities": "warn",
+				"noTailwindRawColors": "off",
+				"noTailwindRestyledComponents": "off",
+				"useTailwindShorthandClasses": "warn",
+				"useTailwindSortedClasses": "error"
+			}
+		},
+		"domains": {
+			"react": "recommended",
+			"types": "recommended",
+			"tanstackQuery": "all",
+			"tailwind": "all"
+		},
+		"includes": [
+			"**/*",
+			"!dist/**",
+			"!.output/**",
+			"!build/**",
+			"!public/**",
+			"!vite-env.d.ts"
+		]
+	},
+	"overrides": [
+		{
+			"includes": ["**/routes/**"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noExplicitAny": "off"
+					}
+				}
+			}
+		}
+	],
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	}
+}
