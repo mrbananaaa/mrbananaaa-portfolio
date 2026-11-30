@@ -6,7 +6,7 @@ import { type Config } from "@repo/types/payload-types";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
-import { serverEnv } from "./config/env";
+import { isProd, serverEnv } from "./config/env";
 import { logger } from "./lib/logger";
 import { Categories } from "./payload/collections/categories";
 import { Documents } from "./payload/collections/documents";
@@ -15,6 +15,7 @@ import { Projects } from "./payload/collections/projects";
 import { Technologies } from "./payload/collections/technologies";
 import { Users } from "./payload/collections/users";
 import { dbAdapterConfig } from "./payload/config/postgres-adapter";
+import { storageAdapterConfig } from "./payload/config/s3-adapter";
 import { LandingPage } from "./payload/globals/landing";
 import { seed } from "./seed";
 
@@ -47,7 +48,17 @@ export default buildConfig({
 	csrf: [serverEnv.LANDING_UPSTREAM_URL],
 	db: dbAdapterConfig(serverEnv.POSTGRESS_CONNECTION_STRING),
 	sharp,
-	plugins: [],
+	plugins: [
+		storageAdapterConfig({
+			storageUrl: isProd
+				? serverEnv.S3_PUBLIC_DEV_URL
+				: serverEnv.S3_PUBLIC_DEV_URL,
+			s3Bucket: serverEnv.S3_BUCKET,
+			s3accessKeyId: serverEnv.S3_ACCESS_KEY_ID,
+			s3secretAccessKey: serverEnv.S3_SECRET,
+			s3Endpoint: serverEnv.S3_ENDPOINT,
+		}),
+	],
 	onInit: async (payload) => {
 		if (serverEnv.SEED_DB) {
 			try {
