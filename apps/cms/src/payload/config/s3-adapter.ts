@@ -1,7 +1,5 @@
 import { s3Storage } from "@payloadcms/storage-s3";
 
-import { serverEnv } from "@/config/env";
-
 interface StorageAdapterConfigParams {
 	storageUrl: string;
 	s3Bucket: string;
@@ -25,11 +23,11 @@ export const storageAdapterConfig = ({
 		filename: string;
 	}) =>
 		prefix
-			? `${storageUrl}/${s3Bucket}/${prefix}/${filename}`
-			: `${storageUrl}/${s3Bucket}/${filename}`;
+			? `${storageUrl}/${prefix}/${filename}`
+			: `${storageUrl}/${filename}`;
 
 	return s3Storage({
-		bucket: serverEnv.S3_BUCKET,
+		bucket: s3Bucket,
 		config: {
 			credentials: {
 				accessKeyId: s3accessKeyId,
