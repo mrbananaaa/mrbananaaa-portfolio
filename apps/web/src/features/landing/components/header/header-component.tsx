@@ -1,6 +1,8 @@
 import { type LandingPage } from "@repo/types/payload-types";
 import { useEffect } from "react";
 
+import { useMediaQuery } from "@/hooks/use-media-query";
+
 import { useHashNavigation } from "../../hooks/use-hash-navigation";
 import { HeaderLogo } from "./header-logo";
 import { MobileNavigation } from "./mobile-navigation";
@@ -14,6 +16,7 @@ interface HeaderComponentProps {
 
 export const HeaderComponent = ({ headerData }: HeaderComponentProps) => {
 	const { navigate } = useHashNavigation();
+	const isDesktop = useMediaQuery("(min-width: 768px)");
 
 	useEffect(() => {
 		const observerCallback: IntersectionObserverCallback = (entries) => {
@@ -48,7 +51,8 @@ export const HeaderComponent = ({ headerData }: HeaderComponentProps) => {
 				className="font-display text-muted-foreground hidden cursor-default gap-6 text-base font-light tracking-tight md:flex"
 				navItems={headerData.nav}
 			/>
-			<MobileNavigation navItems={headerData.nav} />
+
+			{!isDesktop && <MobileNavigation navItems={headerData.nav} />}
 		</nav>
 	);
 };
