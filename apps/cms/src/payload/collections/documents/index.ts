@@ -1,6 +1,6 @@
 import { type CollectionConfig } from "payload";
 
-import { serverEnv } from "@/config/env";
+import { isProd } from "@/config/env";
 
 import { admin, anyone } from "../users/access";
 
@@ -21,7 +21,7 @@ export const Documents: CollectionConfig = {
 			"application/msword",
 			"application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
 		],
-		disableLocalStorage: serverEnv.NODE_ENV === "production",
+		disableLocalStorage: isProd,
 	},
 	fields: [
 		{
