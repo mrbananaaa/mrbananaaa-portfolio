@@ -9,6 +9,7 @@ import sharp from "sharp";
 import { serverEnv } from "./config/env";
 import { logger } from "./lib/logger";
 import { Categories } from "./payload/collections/categories";
+import { Documents } from "./payload/collections/documents";
 import { Images } from "./payload/collections/images";
 import { Projects } from "./payload/collections/projects";
 import { Technologies } from "./payload/collections/technologies";
@@ -31,7 +32,7 @@ export default buildConfig({
 			baseDir: path.resolve(dirname),
 		},
 	},
-	collections: [Users, Images, Categories, Technologies, Projects],
+	collections: [Users, Images, Documents, Categories, Technologies, Projects],
 	globals: [LandingPage],
 	editor: lexicalEditor(),
 	secret: serverEnv.PAYLOAD_SECRET,
