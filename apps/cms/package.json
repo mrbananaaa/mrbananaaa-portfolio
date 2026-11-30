@@ -19,6 +19,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@payloadcms/db-postgres": "3.92.0",
 		"@payloadcms/db-sqlite": "3.92.0",
 		"@payloadcms/next": "3.92.0",
 		"@payloadcms/richtext-lexical": "catalog:",
