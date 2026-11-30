@@ -17,4 +17,5 @@ export interface ServerEnv extends SharedEnv {
 
 	// INFO: flag
 	SEED_DB: boolean;
+	STANDALONE_BUILD: boolean;
 }

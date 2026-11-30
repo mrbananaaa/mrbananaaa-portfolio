@@ -2,14 +2,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { withPayload } from "@payloadcms/next/withPayload";
-import { ALLOWED_DEV_ORIGINS } from "@repo/constants";
+import { devOrigin } from "@repo/constants";
 import { type NextConfig } from "next";
+
+import { serverEnv } from "@/config/env";
 
 const __filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(__filename);
-
-const railwayDevOrigin = process.env.RAILWAY_DEV_ORIGIN ?? "";
-const isStandalone = process.env.NEXT_OUTPUT_STANDALONE === "true";
 
 const nextConfig: NextConfig = {
 	images: {
@@ -31,19 +30,9 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		root: path.resolve(dirname, "../../"),
 	},
-	allowedDevOrigins: [...ALLOWED_DEV_ORIGINS, railwayDevOrigin],
+	allowedDevOrigins: [...devOrigin()],
 	basePath: "/cms",
-	redirects: async () => {
-		return [
-			// {
-			// 	source: "/",
-			// 	destination: "/cms",
-			// 	permanent: true,
-			// 	basePath: false,
-			// },
-		];
-	},
-	output: isStandalone ? "standalone" : undefined,
+	output: serverEnv.STANDALONE_BUILD ? "standalone" : undefined,
 	outputFileTracingRoot: path.resolve(__dirname, "../../"),
 };
 

@@ -35,7 +35,6 @@ FROM base AS builder
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
-ENV NEXT_OUTPUT_STANDALONE=true
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 

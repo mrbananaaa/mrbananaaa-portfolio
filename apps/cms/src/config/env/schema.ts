@@ -23,4 +23,5 @@ export const serverSchema = {
 
 	// INFO: flag
 	SEED_DB: z.stringbool().default(false),
+	STANDALONE_BUILD: z.stringbool().default(false),
 };
