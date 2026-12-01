@@ -27,7 +27,10 @@ export const DeepDiveSection = ({ deepDiveItems }: DeepDiveSectionProps) => {
 					{deepDiveItems
 						? deepDiveItems.map(({ id, title, content }, i) => (
 								<li key={id} className="md:max-w-2xl">
-									<Collapsible className="data-open:bg-background rounded-md">
+									<Collapsible
+										className="data-open:bg-background rounded-md"
+										defaultOpen
+									>
 										<CollapsibleTrigger
 											className="bg-background cursor-pointer"
 											render={
