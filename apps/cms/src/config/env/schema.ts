@@ -3,6 +3,7 @@ import { z } from "zod";
 export const sharedSchema = {
 	NODE_ENV: z.enum(["production", "development", "test"]),
 	LANDING_UPSTREAM_URL: z.url(),
+	SITE_UPSTREAM_URL: z.url(),
 };
 
 export const serverSchema = {

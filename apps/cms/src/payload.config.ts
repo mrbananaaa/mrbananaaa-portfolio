@@ -45,8 +45,8 @@ export default buildConfig({
 		),
 		declare: false,
 	},
-	cors: [serverEnv.LANDING_UPSTREAM_URL],
-	csrf: [serverEnv.LANDING_UPSTREAM_URL],
+	cors: [serverEnv.LANDING_UPSTREAM_URL, serverEnv.SITE_UPSTREAM_URL],
+	csrf: [serverEnv.LANDING_UPSTREAM_URL, serverEnv.SITE_UPSTREAM_URL],
 	email: emailAdapterConfig({
 		defaultFromAddress: serverEnv.EMAIL_FROM_ADDRESS,
 		defaultFromName: serverEnv.EMAIL_FROM_NAME,

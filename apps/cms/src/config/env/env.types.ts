@@ -1,6 +1,7 @@
 export interface SharedEnv {
 	NODE_ENV: "production" | "development" | "test";
 	LANDING_UPSTREAM_URL: string;
+	SITE_UPSTREAM_URL: string;
 }
 
 export interface ServerEnv extends SharedEnv {
