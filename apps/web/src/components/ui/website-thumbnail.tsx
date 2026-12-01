@@ -27,7 +27,7 @@ export const WebsiteThumbnail = ({
 			{...props}
 			src={src}
 			title={`Thumbnail preview of ${title ?? src}`}
-			sandbox="allow-scripts"
+			sandbox="allow-scripts allow-same-origin"
 			className={cn("border-none", className)}
 			style={{
 				width: `${baseWidth}px`,
