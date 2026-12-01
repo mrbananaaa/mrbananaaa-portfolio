@@ -55,6 +55,24 @@ export const SidebarSection = ({
 			</div>
 
 			<div className="flex flex-col gap-y-6">
+				<SidebarHeading>Features</SidebarHeading>
+
+				<ul className="flex flex-col gap-y-4 pl-2">
+					{features?.map(({ id, title, description }) => (
+						<li key={id} className="flex flex-col gap-y-2">
+							<h4 className="font-display text-base font-semibold tracking-[-0.04em] capitalize">
+								{title}
+							</h4>
+
+							<span className="text-muted-foreground text-sm font-medium">
+								{description}
+							</span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div className="flex flex-col gap-y-6">
 				<SidebarHeading>Links and Media</SidebarHeading>
 
 				<ul className="flex flex-col gap-y-2 pl-2 text-sm font-medium tracking-[-0.04em] capitalize">
