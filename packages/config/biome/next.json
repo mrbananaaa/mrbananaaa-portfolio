@@ -8,7 +8,7 @@
 				"useExhaustiveDependencies": "warn"
 			},
 			"nursery": {
-				"noTailwindArbitraryValue": "warn",
+				"noTailwindArbitraryValue": "off",
 				"noTailwindLegacyUtilities": "warn",
 				"noTailwindRawColors": "off",
 				"noTailwindRestyledComponents": "off",
