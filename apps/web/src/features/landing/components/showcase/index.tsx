@@ -1,6 +1,7 @@
 import { type Project } from "@repo/types/payload-types";
 
 import { Carousel } from "@/components/ui/carousel";
+import { RandomHint } from "@/components/ui/random-hint";
 import { SectionHeading } from "@/components/ui/typography";
 import { isPopupulated } from "@/lib/cms";
 
@@ -54,13 +55,14 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 					</div>
 				</div>
 
-				<div className="text-center">
-					<span className="text-muted-foreground mt-2 box-content block text-center text-xs leading-[80%] tracking-[-0.06em] select-none">
-						<span className="bg-muted">
-							Hint: click on the card to get the showcase details
-						</span>
-					</span>
-				</div>
+				<RandomHint
+					className="w-full"
+					prefix="Hint :"
+					hints={[
+						"Click on the showcase card to get the details",
+						"There is repo link inside the showcase detail",
+					]}
+				/>
 			</div>
 		</div>
 	);

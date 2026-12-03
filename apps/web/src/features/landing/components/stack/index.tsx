@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useRef } from "react";
 
 import { Carousel } from "@/components/ui/carousel";
+import { RandomHint } from "@/components/ui/random-hint";
 import { SectionHeading } from "@/components/ui/typography";
 
 import { IconList, TechStackList } from "./techstack-list";
@@ -48,11 +49,14 @@ export const TechStackSection = () => {
 							</Carousel>
 						</div>
 
-						<span className="text-muted-foreground mt-2 box-content block text-center text-xs leading-[80%] tracking-[-0.06em] select-none">
-							<span className="bg-muted">
-								Hint: hover over the icon to show the name of the tech
-							</span>
-						</span>
+						<RandomHint
+							className="w-full"
+							prefix="Hint :"
+							hints={[
+								"Hover over the icon to show the name of the tech",
+								"Swipe left to see more detail",
+							]}
+						/>
 					</div>
 
 					<div className="flex h-14 w-full items-center justify-center">
