@@ -17,13 +17,14 @@ export const blockComponents: BlockComponentMap = {
 		() =>
 			import("@/features/landing/components/hero").then(
 				(mod) =>
-					({ type, marqueetext, withimage }: BlockType<"hero">) => {
+					({ type, marqueetext, withimage, image }: BlockType<"hero">) => {
 						switch (type) {
 							case "marquee-hero": {
 								return (
 									<mod.MarqueeHero
 										marqueetext={marqueetext}
 										withimage={withimage}
+										image={image}
 									/>
 								);
 							}
