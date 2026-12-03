@@ -76,7 +76,7 @@ export const MarqueeHero = ({ marqueetext, withimage }: MarqueeHeroProps) => {
 
 	return (
 		<div className="w-full overflow-hidden rounded-2xl p-2 shadow-sm">
-			<div className="grid h-[80svh] w-full grid-cols-1 grid-rows-1 overflow-hidden rounded-xl 2xl:h-[50svh]">
+			<div className="grid h-[80svh] w-full grid-cols-1 grid-rows-1 overflow-hidden rounded-xl 2xl:h-[75svh]">
 				{/* BG */}
 				<div className="relative z-10 col-start-1 row-start-1 size-full min-h-0 min-w-0">
 					<div className="absolute top-1">

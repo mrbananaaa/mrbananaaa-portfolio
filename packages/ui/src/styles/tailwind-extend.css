@@ -49,13 +49,13 @@
 
 	/* Marque Row Text */
 	.marque-solid-text {
-		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-primary uppercase;
+		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-primary uppercase 2xl:text-6xl;
 		-webkit-text-stroke-width: 1px;
 		-webkit-text-stroke-color: rgba(from var(--b-foreground) r g b / 0.1);
 	}
 
 	.marque-stroke-text {
-		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-foreground uppercase;
+		@apply font-anybody font-black text-5xl leading-[85%] tracking-[-0.03em] text-foreground uppercase 2xl:text-6xl;
 		-webkit-text-stroke-width: 1px;
 		-webkit-text-stroke-color: rgba(from var(--b-foreground) r g b / 0.5);
 	}
