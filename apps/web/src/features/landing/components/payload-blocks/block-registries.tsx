@@ -76,7 +76,7 @@ export const blockLayoutConfig: Record<
 	{ id: string; className: string }
 > = {
 	hero: { id: "hero", className: "p-0.5" },
-	about: { id: "about", className: "min-h-[80svh]" },
+	about: { id: "about", className: "h-[80svh]" },
 	techstack: { id: "stack", className: "h-[80svh] overflow-visible" },
 	showcase: { id: "showcase", className: "h-[80svh] max-h-none" },
 	contact: { id: "contact", className: "h-[80svh]" },
