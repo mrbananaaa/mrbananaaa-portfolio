@@ -31,7 +31,7 @@ describe("GallerySection", () => {
 		expect(
 			screen
 				.getAllByRole("img", { name: "Project screenshot" })[0]
-				.getAttribute("src"),
+				?.getAttribute("src"),
 		).toBe(image.url);
 	});
 
