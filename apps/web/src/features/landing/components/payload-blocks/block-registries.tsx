@@ -37,7 +37,10 @@ export const blockComponents: BlockComponentMap = {
 	about: lazyLoad(
 		() =>
 			import("@/features/landing/components/about").then(
-				(mod) => (_payloadProps: BlockType<"about">) => <mod.AboutSection />,
+				(mod) =>
+					({ avatar }: BlockType<"about">) => (
+						<mod.AboutSection avatar={avatar} />
+					),
 			),
 		{ fallback: <SectionSkeleton />, name: "AboutBlock" },
 	),

@@ -1,11 +1,19 @@
 import { useGSAP } from "@gsap/react";
+import { type Image } from "@repo/types/payload-types";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useRef } from "react";
 
+import { isPopupulated } from "@/lib/cms";
+
+import { type BlockType } from "../payload-blocks/types";
 import { MrbananaaaAvatar } from "./mrbananaaaa-avatar";
 
-export const AboutSection = () => {
+type AboutBlockType = BlockType<"about">;
+
+interface AboutSectionProps extends Pick<AboutBlockType, "avatar"> {}
+
+export const AboutSection = ({ avatar }: AboutSectionProps) => {
 	const containerRef = useRef(null);
 	const titleRef = useRef(null);
 	const paragraphRef = useRef(null);
@@ -65,7 +73,17 @@ export const AboutSection = () => {
 		<div ref={containerRef} className="flex size-full items-center">
 			<div className="flex w-full flex-col items-center gap-y-8 md:flex-row md:gap-x-10 md:gap-y-0 lg:justify-between xl:justify-center xl:gap-x-30">
 				<div className="flex-1 md:max-w-lg">
-					<MrbananaaaAvatar className="size-full" />
+					{avatar && isPopupulated<Image>(avatar) ? (
+						<div className="size-full">
+							<img
+								src={avatar.url ?? ""}
+								alt={avatar.alt}
+								className="object-cover select-none"
+							/>
+						</div>
+					) : (
+						<MrbananaaaAvatar className="size-full" />
+					)}
 				</div>
 
 				<div className="flex max-w-lg flex-col space-y-2 md:space-y-4">
