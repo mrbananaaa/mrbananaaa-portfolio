@@ -16,7 +16,7 @@ import { useShowcaseData } from "@/features/showcase/hooks/use-showcase-data";
 import { isPopupulated } from "@/lib/cms";
 import { absolutePublicUrl } from "@/lib/public-url";
 
-export const Route = createFileRoute("/showcase/$slug")({
+export const Route = createFileRoute("/showcase/$slug/")({
 	loader: async ({ params, context }) => {
 		const { slug } = params;
 		const project = await getShowcase({ data: { slug } });
