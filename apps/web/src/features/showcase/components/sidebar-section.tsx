@@ -60,7 +60,7 @@ export const SidebarSection = ({
 				<ul className="flex flex-col gap-y-4 pl-2">
 					{features?.map(({ id, title, description }) => (
 						<li key={id} className="flex flex-col gap-y-2">
-							<h4 className="font-display text-base font-semibold tracking-[-0.04em] capitalize">
+							<h4 className="font-display bg-muted w-fit text-base font-semibold tracking-[-0.04em] capitalize">
 								{title}
 							</h4>
 
