@@ -1,10 +1,11 @@
+import { SiGithub } from "@icons-pack/react-simple-icons";
 import {
 	type Image,
 	type Project,
 	type Technology,
 } from "@repo/types/payload-types";
 import { cn } from "cn";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 
 import { SidebarHeading } from "@/components/ui/typography";
 import { isPopupulated } from "@/lib/cms";
@@ -13,6 +14,15 @@ type Features = NonNullable<Project["content"]>["features"];
 type Technologies = Project["technologies"];
 type Links = Project["links"];
 type Media = Project["media"];
+
+const LinkLogo = ({ linkType }: { linkType: string }) => {
+	switch (linkType) {
+		case "repository":
+			return <SiGithub />;
+		default:
+			return <Globe />;
+	}
+};
 
 interface SidebarSectionProps extends React.ComponentProps<"aside"> {
 	features: Features;
@@ -60,7 +70,7 @@ export const SidebarSection = ({
 				<ul className="flex flex-col gap-y-4 pl-2">
 					{features?.map(({ id, title, description }) => (
 						<li key={id} className="flex flex-col gap-y-2">
-							<h4 className="font-display text-base font-semibold tracking-[-0.04em] capitalize">
+							<h4 className="font-display bg-muted w-fit text-base font-semibold tracking-[-0.04em] capitalize">
 								{title}
 							</h4>
 
@@ -76,12 +86,16 @@ export const SidebarSection = ({
 				<SidebarHeading>Links and Media</SidebarHeading>
 
 				<ul className="flex flex-col gap-y-2 pl-2 text-sm font-medium tracking-[-0.04em] capitalize">
-					{links?.map(({ id, label, URL }) => (
+					{links?.map(({ id, label, URL, type }) => (
 						<li
 							key={id}
 							className="flex w-fit cursor-pointer items-center gap-x-1.5 text-sky-700"
 						>
 							{"- "}
+							<div className="flex size-4 items-center justify-center overflow-hidden">
+								<LinkLogo linkType={type ?? "website"} />
+							</div>
+
 							<a
 								href={URL ?? ""}
 								target="_blank"

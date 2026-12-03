@@ -11,11 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ShowcaseRouteRouteImport } from './routes/showcase/route'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DevIndexRouteImport } from './routes/dev/index'
-import { Route as ShowcaseSlugRouteImport } from './routes/showcase/$slug'
+import { Route as ShowcaseSlugRouteRouteImport } from './routes/showcase/$slug.route'
 import { Route as ShowcaseStaticRouteImport } from './routes/showcase/static'
+import { Route as ShowcaseSlugIndexRouteImport } from './routes/showcase/$slug.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,11 +25,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShowcaseRouteRoute = ShowcaseRouteRouteImport.update({
-  id: '/showcase',
-  path: '/showcase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
@@ -42,79 +37,82 @@ const DevIndexRoute = DevIndexRouteImport.update({
   path: '/dev/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShowcaseSlugRoute = ShowcaseSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ShowcaseRouteRoute,
+const ShowcaseSlugRouteRoute = ShowcaseSlugRouteRouteImport.update({
+  id: '/showcase/$slug',
+  path: '/showcase/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ShowcaseStaticRoute = ShowcaseStaticRouteImport.update({
   id: '/static',
   path: '/static',
   getParentRoute: () => ShowcaseRouteRoute,
 } as any)
+const ShowcaseSlugIndexRoute = ShowcaseSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShowcaseSlugRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/showcase': typeof ShowcaseRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/showcase/$slug': typeof ShowcaseSlugRouteRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/showcase/$slug': typeof ShowcaseSlugRoute
   '/showcase/static': typeof ShowcaseStaticRoute
   '/dev/': typeof DevIndexRoute
+  '/showcase/$slug/': typeof ShowcaseSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/showcase': typeof ShowcaseRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/showcase/$slug': typeof ShowcaseSlugRoute
   '/showcase/static': typeof ShowcaseStaticRoute
   '/dev': typeof DevIndexRoute
+  '/showcase/$slug': typeof ShowcaseSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/showcase': typeof ShowcaseRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/showcase/$slug': typeof ShowcaseSlugRouteRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/showcase/$slug': typeof ShowcaseSlugRoute
   '/showcase/static': typeof ShowcaseStaticRoute
   '/dev/': typeof DevIndexRoute
+  '/showcase/$slug/': typeof ShowcaseSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/showcase'
     | '/about'
-    | '/demo/tanstack-query'
     | '/showcase/$slug'
+    | '/demo/tanstack-query'
     | '/showcase/static'
     | '/dev/'
+    | '/showcase/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/showcase'
     | '/about'
     | '/demo/tanstack-query'
-    | '/showcase/$slug'
     | '/showcase/static'
     | '/dev'
+    | '/showcase/$slug'
   id:
     | '__root__'
     | '/'
-    | '/showcase'
     | '/about'
-    | '/demo/tanstack-query'
     | '/showcase/$slug'
+    | '/demo/tanstack-query'
     | '/showcase/static'
     | '/dev/'
+    | '/showcase/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ShowcaseRouteRoute: typeof ShowcaseRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  ShowcaseSlugRouteRoute: typeof ShowcaseSlugRouteRouteWithChildren
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DevIndexRoute: typeof DevIndexRoute
 }
@@ -135,13 +133,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/showcase': {
-      id: '/showcase'
-      path: '/showcase'
-      fullPath: '/showcase'
-      preLoaderRoute: typeof ShowcaseRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/demo/tanstack-query': {
       id: '/demo/tanstack-query'
       path: '/demo/tanstack-query'
@@ -158,10 +149,10 @@ declare module '@tanstack/react-router' {
     }
     '/showcase/$slug': {
       id: '/showcase/$slug'
-      path: '/$slug'
+      path: '/showcase/$slug'
       fullPath: '/showcase/$slug'
-      preLoaderRoute: typeof ShowcaseSlugRouteImport
-      parentRoute: typeof ShowcaseRouteRoute
+      preLoaderRoute: typeof ShowcaseSlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/showcase/static': {
       id: '/showcase/static'
@@ -170,27 +161,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShowcaseStaticRouteImport
       parentRoute: typeof ShowcaseRouteRoute
     }
+    '/showcase/$slug/': {
+      id: '/showcase/$slug/'
+      path: '/'
+      fullPath: '/showcase/$slug/'
+      preLoaderRoute: typeof ShowcaseSlugIndexRouteImport
+      parentRoute: typeof ShowcaseSlugRouteRoute
+    }
   }
 }
 
-interface ShowcaseRouteRouteChildren {
-  ShowcaseSlugRoute: typeof ShowcaseSlugRoute
-  ShowcaseStaticRoute: typeof ShowcaseStaticRoute
+interface ShowcaseSlugRouteRouteChildren {
+  ShowcaseSlugIndexRoute: typeof ShowcaseSlugIndexRoute
 }
 
-const ShowcaseRouteRouteChildren: ShowcaseRouteRouteChildren = {
-  ShowcaseSlugRoute: ShowcaseSlugRoute,
-  ShowcaseStaticRoute: ShowcaseStaticRoute,
+const ShowcaseSlugRouteRouteChildren: ShowcaseSlugRouteRouteChildren = {
+  ShowcaseSlugIndexRoute: ShowcaseSlugIndexRoute,
 }
 
-const ShowcaseRouteRouteWithChildren = ShowcaseRouteRoute._addFileChildren(
-  ShowcaseRouteRouteChildren,
-)
+const ShowcaseSlugRouteRouteWithChildren =
+  ShowcaseSlugRouteRoute._addFileChildren(ShowcaseSlugRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ShowcaseRouteRoute: ShowcaseRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  ShowcaseSlugRouteRoute: ShowcaseSlugRouteRouteWithChildren,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DevIndexRoute: DevIndexRoute,
 }

@@ -1,9 +1,11 @@
 import { useGSAP } from "@gsap/react";
+import { type Image } from "@repo/types/payload-types";
 import gsap from "gsap";
 import { useRef } from "react";
 
 import { Marquee } from "@/components/ui/marquee";
 import { Logo } from "@/components/ui/mrbananaaa-logo";
+import { isPopupulated } from "@/lib/cms";
 
 import { type BlockType } from "../payload-blocks/types";
 
@@ -33,7 +35,7 @@ const MarqueeList = ({ rows }: { rows: MarqueeRowItem[] }) => {
 	);
 };
 
-const AnimatedLogo = () => {
+const AnimatedLogo = ({ image }: { image: Image }) => {
 	const containerRef = useRef(null);
 
 	useGSAP(
@@ -52,13 +54,17 @@ const AnimatedLogo = () => {
 		{ scope: containerRef },
 	);
 
-	return <Logo ref={containerRef} />;
+	return <Logo ref={containerRef} url={image.url ?? "/logo-dark.svg"} />;
 };
 
 interface MarqueeHeroProps
-	extends Pick<HeroBlockType, "marqueetext" | "withimage"> {}
+	extends Pick<HeroBlockType, "marqueetext" | "withimage" | "image"> {}
 
-export const MarqueeHero = ({ marqueetext, withimage }: MarqueeHeroProps) => {
+export const MarqueeHero = ({
+	marqueetext,
+	withimage,
+	image,
+}: MarqueeHeroProps) => {
 	if (!marqueetext) return;
 
 	const normalizedRows: MarqueeRowItem[] =
@@ -76,7 +82,7 @@ export const MarqueeHero = ({ marqueetext, withimage }: MarqueeHeroProps) => {
 
 	return (
 		<div className="w-full overflow-hidden rounded-2xl p-2 shadow-sm">
-			<div className="grid h-[80svh] w-full grid-cols-1 grid-rows-1 overflow-hidden rounded-xl 2xl:h-[50svh]">
+			<div className="grid h-[80svh] w-full grid-cols-1 grid-rows-1 overflow-hidden rounded-xl 2xl:h-[75svh]">
 				{/* BG */}
 				<div className="relative z-10 col-start-1 row-start-1 size-full min-h-0 min-w-0">
 					<div className="absolute top-1">
@@ -95,9 +101,9 @@ export const MarqueeHero = ({ marqueetext, withimage }: MarqueeHeroProps) => {
 					<div className="absolute inset-0 size-full place-self-center">
 						<div className="mx-auto flex size-full items-center justify-center overflow-hidden">
 							<div className="flex h-[calc(1/2.8*100%)] max-w-sm items-center overflow-hidden sm:max-w-lg md:h-[calc(1/2.5*100%)] md:w-full">
-								{withimage && (
+								{withimage && isPopupulated<Image>(image) && (
 									<div className="border-primary rounded-full border-[1.5px] p-3">
-										<AnimatedLogo />
+										<AnimatedLogo image={image} />
 									</div>
 								)}
 							</div>

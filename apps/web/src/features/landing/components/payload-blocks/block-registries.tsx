@@ -17,13 +17,14 @@ export const blockComponents: BlockComponentMap = {
 		() =>
 			import("@/features/landing/components/hero").then(
 				(mod) =>
-					({ type, marqueetext, withimage }: BlockType<"hero">) => {
+					({ type, marqueetext, withimage, image }: BlockType<"hero">) => {
 						switch (type) {
 							case "marquee-hero": {
 								return (
 									<mod.MarqueeHero
 										marqueetext={marqueetext}
 										withimage={withimage}
+										image={image}
 									/>
 								);
 							}
@@ -37,7 +38,10 @@ export const blockComponents: BlockComponentMap = {
 	about: lazyLoad(
 		() =>
 			import("@/features/landing/components/about").then(
-				(mod) => (_payloadProps: BlockType<"about">) => <mod.AboutSection />,
+				(mod) =>
+					({ avatar }: BlockType<"about">) => (
+						<mod.AboutSection avatar={avatar} />
+					),
 			),
 		{ fallback: <SectionSkeleton />, name: "AboutBlock" },
 	),
@@ -76,7 +80,7 @@ export const blockLayoutConfig: Record<
 	{ id: string; className: string }
 > = {
 	hero: { id: "hero", className: "p-0.5" },
-	about: { id: "about", className: "min-h-[80svh]" },
+	about: { id: "about", className: "h-[80svh]" },
 	techstack: { id: "stack", className: "h-[80svh] overflow-visible" },
 	showcase: { id: "showcase", className: "h-[80svh] max-h-none" },
 	contact: { id: "contact", className: "h-[80svh]" },

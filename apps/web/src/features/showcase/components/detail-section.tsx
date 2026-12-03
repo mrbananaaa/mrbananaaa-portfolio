@@ -13,7 +13,7 @@ export const DetailSection = ({
 }: DetailSectionProps) => {
 	return (
 		<section {...props} className={cn("flex flex-col gap-y-3", className)}>
-			<h2 className="font-display text-2xl font-semibold tracking-[-0.06em]">
+			<h2 className="font-display bg-primary w-fit text-2xl font-semibold tracking-[-0.06em]">
 				{title}
 			</h2>
 

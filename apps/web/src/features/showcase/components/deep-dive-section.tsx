@@ -19,7 +19,7 @@ export const DeepDiveSection = ({ deepDiveItems }: DeepDiveSectionProps) => {
 	return (
 		<section className="flex flex-col">
 			<div className="flex flex-col gap-y-10">
-				<h2 className="font-display text-2xl font-semibold tracking-[-0.06em]">
+				<h2 className="font-display bg-primary w-fit text-2xl font-semibold tracking-[-0.06em]">
 					Deep Dive
 				</h2>
 

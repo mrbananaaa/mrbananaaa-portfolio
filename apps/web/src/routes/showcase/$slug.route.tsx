@@ -1,14 +1,14 @@
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { Loader2 } from "lucide-react";
 
 import { ErrorComponent } from "@/components/ui/error-component";
-import { GridCell } from "@/components/ui/grid/grid-cell";
-import { GridContainer } from "@/components/ui/grid/grid-container";
 import { getLandingPageQueryOptions } from "@/features/landing/api/query";
+import { ShowcaseHeader } from "@/features/showcase/components/showcase-header";
+import { useShowcaseData } from "@/features/showcase/hooks/use-showcase-data";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/showcase")({
+export const Route = createFileRoute("/showcase/$slug")({
 	loader: async ({ context }) => {
 		await context.queryClient.query(getLandingPageQueryOptions());
 	},
@@ -19,7 +19,11 @@ export const Route = createFileRoute("/showcase")({
 	),
 });
 
-export const StickyHeader = () => {
+interface StickyHeaderProps {
+	header: React.ReactNode | ((isScrolled: boolean) => React.ReactNode);
+}
+
+export const StickyHeader = ({ header }: StickyHeaderProps) => {
 	const isScrolled = useScrolled(80);
 
 	return (
@@ -31,29 +35,22 @@ export const StickyHeader = () => {
 					: "bg-transparent backdrop-blur-none",
 			)}
 		>
-			<GridContainer>
-				<GridCell offset="both" className="px-4 py-12">
-					<nav className="flex items-center justify-between">
-						<Link
-							to="/"
-							hash="showcase"
-							hashScrollIntoView={{ behavior: "smooth", block: "start" }}
-							className="text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-x-2 text-sm transition-colors"
-						>
-							<ArrowLeft aria-hidden="true" size={16} />
-							Back to selected work
-						</Link>
-					</nav>
-				</GridCell>
-			</GridContainer>
+			{typeof header === "function" ? header(isScrolled) : header}
 		</header>
 	);
 };
 
 function RouteComponent() {
+	const { slug } = Route.useParams();
+	const { query } = useShowcaseData(slug);
+
 	return (
 		<div className="selection:bg-primary selection:text-foreground relative z-10 flex min-h-svh flex-col">
-			<StickyHeader />
+			<StickyHeader
+				header={(isScrolled) => (
+					<ShowcaseHeader links={query.data.links} isScrolled={isScrolled} />
+				)}
+			/>
 
 			<main className="relative flex-1 py-28">
 				<Outlet />

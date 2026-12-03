@@ -43,7 +43,7 @@ export const SidebarHeading = ({
 		<h2
 			{...props}
 			className={cn(
-				"font-display text-lg font-semibold tracking-[-0.04em]",
+				"font-display bg-primary w-fit text-lg font-semibold tracking-[-0.04em]",
 				className,
 			)}
 		>

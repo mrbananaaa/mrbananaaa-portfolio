@@ -59,6 +59,7 @@
 		"prettier": "^3.9.10",
 		"tsx": "4.23.15",
 		"typescript": "catalog:tooling",
+		"vite": "catalog:",
 		"vite-tsconfig-paths": "6.0.5",
 		"vitest": "4.0.18"
 	},

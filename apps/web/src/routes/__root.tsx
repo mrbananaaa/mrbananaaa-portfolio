@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 	component: RootComponent,
 	pendingComponent: PendingComponent,
 	errorComponent: RootErrorComponent,
+	notFoundComponent: NotFoundComponent,
 });
 
 function RootComponent() {
@@ -100,6 +101,23 @@ function PendingComponent() {
 				backgroundColor: "#ffce20",
 			}}
 		/>
+	);
+}
+
+function NotFoundComponent() {
+	return (
+		<div className="flex h-svh w-svw items-center justify-center">
+			<div className="border-muted-foreground/20 flex flex-col items-center justify-center gap-y-12 rounded-xl border p-8 shadow-md">
+				<div className="flex max-w-xs flex-col gap-y-4">
+					<h2 className="font-display text-3xl font-bold tracking-[-0.06em] text-red-800">
+						Yea, can't found tha shi gng. 🥀
+					</h2>
+					<p className="text-muted-foreground text-sm">
+						Sorry bud, we can't found that.
+					</p>
+				</div>
+			</div>
+		</div>
 	);
 }
 

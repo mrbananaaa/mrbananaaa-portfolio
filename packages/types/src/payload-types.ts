@@ -727,6 +727,7 @@ export interface LandingPage {
               blockType: 'hero';
             }
           | {
+              avatar?: (number | null) | Image;
               id?: string | null;
               blockName?: string | null;
               blockType: 'about';
@@ -859,6 +860,7 @@ export interface LandingPageSelect<T extends boolean = true> {
               about?:
                 | T
                 | {
+                    avatar?: T;
                     id?: T;
                     blockName?: T;
                   };
