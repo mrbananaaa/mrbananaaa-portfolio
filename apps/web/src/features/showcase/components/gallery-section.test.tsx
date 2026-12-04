@@ -20,6 +20,7 @@ describe("GallerySection", () => {
 				livePreviewUrl="https://project.example.com"
 				livePreviewTitle="Project"
 				projectMediaImages={[image]}
+				projectThumbnail={{}}
 			/>,
 		);
 
@@ -41,6 +42,7 @@ describe("GallerySection", () => {
 				livePreviewUrl="https://project.example.com"
 				livePreviewTitle="Project"
 				projectMediaImages={[]}
+				projectThumbnail={{}}
 			/>,
 		);
 

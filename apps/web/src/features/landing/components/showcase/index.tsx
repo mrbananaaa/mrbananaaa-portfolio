@@ -1,4 +1,4 @@
-import { type Project } from "@repo/types/payload-types";
+import { type Image, type Project } from "@repo/types/payload-types";
 
 import { Carousel } from "@/components/ui/carousel";
 import { RandomHint } from "@/components/ui/random-hint";
@@ -31,17 +31,27 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 							className="rounded-lg p-0.5"
 							options={{ startSnap: 0, align: "center", dragFree: true }}
 						>
-							{projectShowcases.map(({ id, metadata, hero, slug }) => (
-								<ShowcaseCard
-									to="/showcase/$slug"
-									params={{ slug: slug ?? "not-found" }}
-									key={id}
-									title={hero?.title ?? "title"}
-									desc={metadata?.summary ?? "summary"}
-									thumbnailUrl={hero?.["primary link"] ?? ""}
-									className="carousel-item"
-								/>
-							))}
+							{projectShowcases.map(({ id, metadata, hero, slug, media }) => {
+								const isLivePreviewAvailable =
+									metadata?.thumbnail?.type === "livepreview";
+								const thumbnailUrl = isLivePreviewAvailable
+									? (metadata.thumbnail?.["live-preview-link"] ?? "")
+									: media?.images && isPopupulated<Image>(media.images[0])
+										? (media.images[0].url ?? "")
+										: "";
+
+								return (
+									<ShowcaseCard
+										to="/showcase/$slug"
+										params={{ slug: slug ?? "not-found" }}
+										key={id}
+										title={hero?.title ?? "title"}
+										desc={metadata?.summary ?? "summary"}
+										thumbnailUrl={thumbnailUrl}
+										className="carousel-item"
+									/>
+								);
+							})}
 
 							{showcase.length <= 6 && (
 								<div className="bg-muted-foreground/20 group hover:bg-muted-foreground/80 hover:shadow-foreground/20 border-foreground/20 carousel-item selection:bg-primary selection:text-foreground flex h-full w-67.5 cursor-default items-center justify-center gap-y-8 rounded-lg border-[0.1px] p-2 transition-colors duration-400 hover:shadow-sm">

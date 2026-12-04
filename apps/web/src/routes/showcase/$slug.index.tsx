@@ -137,6 +137,7 @@ function RouteComponent() {
 					livePreviewUrl={data.hero?.["primary link"] ?? ""}
 					livePreviewTitle={data.metadata?.title ?? ""}
 					projectMediaImages={projectMediaImages}
+					projectThumbnail={data.metadata?.thumbnail}
 				/>
 
 				<GridCell offset="both">
