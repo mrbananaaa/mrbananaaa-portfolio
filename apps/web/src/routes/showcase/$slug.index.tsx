@@ -128,7 +128,7 @@ function RouteComponent() {
 
 	return (
 		<div className="min-h-[300svh]">
-			<GridContainer>
+			<GridContainer space="lg">
 				<GridCell offset="both">
 					<HeroSection heroData={liveData.data.hero} />
 				</GridCell>
