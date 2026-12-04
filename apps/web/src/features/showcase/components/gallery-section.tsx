@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { WebsiteThumbnail } from "@/components/ui/website-thumbnail";
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 type ProjectThumbnail = NonNullable<Project["metadata"]>["thumbnail"];
 
@@ -30,7 +30,7 @@ export const GallerySection = ({
 	>(() => (isLivePreviewAvailable ? "livepreview" : "image"));
 
 	const [currentImage, setCurrentImage] = useState<Image | null>(() =>
-		isPopupulated<Image>(projectMediaImages[0]) ? projectMediaImages[0] : null,
+		isPopulated<Image>(projectMediaImages[0]) ? projectMediaImages[0] : null,
 	);
 
 	return (

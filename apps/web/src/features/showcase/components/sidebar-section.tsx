@@ -8,7 +8,7 @@ import { cn } from "cn";
 import { ArrowUpRight, Globe } from "lucide-react";
 
 import { SidebarHeading } from "@/components/ui/typography";
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 type Features = NonNullable<Project["content"]>["features"];
 type Technologies = Project["technologies"];
@@ -40,7 +40,7 @@ export const SidebarSection = ({
 	...props
 }: SidebarSectionProps) => {
 	const projectMediaImages =
-		media?.images?.filter((v) => isPopupulated<Image>(v)) ?? [];
+		media?.images?.filter((v) => isPopulated<Image>(v)) ?? [];
 
 	return (
 		<aside
@@ -52,7 +52,7 @@ export const SidebarSection = ({
 
 				<ul className="text-muted-foreground flex flex-wrap gap-2 text-sm">
 					{technologies
-						?.filter((v) => isPopupulated<Technology>(v))
+						?.filter((v) => isPopulated<Technology>(v))
 						.map(({ id, name }) => (
 							<li
 								key={id}

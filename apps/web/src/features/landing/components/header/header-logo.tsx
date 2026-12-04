@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { useRef } from "react";
 
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 import { useHashNavigation } from "../../hooks/use-hash-navigation";
 
@@ -67,7 +67,7 @@ interface HeaderLogoProps {
 export const HeaderLogo = ({ logoData: data }: HeaderLogoProps) => {
 	const { navigateTo } = useHashNavigation();
 
-	if (!isPopupulated<Image>(data.image)) {
+	if (!isPopulated<Image>(data.image)) {
 		data.image = {
 			url: "/logo-dark.svg",
 			alt: "",

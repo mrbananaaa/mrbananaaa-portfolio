@@ -13,7 +13,7 @@ export const livePreviewCfg = () => {
 /**
  * Type guard to check if a Payload Upload/Relationship field is fully populated.
  */
-export function isPopupulated<T extends object>(
+export function isPopulated<T extends object>(
 	value: number | string | T | null | undefined,
 ) {
 	return typeof value === "object" && value !== null && "id" in value;

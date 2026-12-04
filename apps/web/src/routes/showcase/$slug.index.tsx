@@ -13,7 +13,7 @@ import { GallerySection } from "@/features/showcase/components/gallery-section";
 import { HeroSection } from "@/features/showcase/components/hero-section";
 import { SidebarSection } from "@/features/showcase/components/sidebar-section";
 import { useShowcaseData } from "@/features/showcase/hooks/use-showcase-data";
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 import { absolutePublicUrl } from "@/lib/public-url";
 
 export const Route = createFileRoute("/showcase/$slug/")({
@@ -124,7 +124,7 @@ function RouteComponent() {
 	const { data } = liveData;
 
 	const projectMediaImages =
-		data.media?.images?.filter((v) => isPopupulated<Image>(v)) ?? [];
+		data.media?.images?.filter((v) => isPopulated<Image>(v)) ?? [];
 
 	return (
 		<div className="min-h-[300svh]">

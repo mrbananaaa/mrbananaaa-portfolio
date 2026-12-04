@@ -3,7 +3,7 @@ import { type Image, type Project } from "@repo/types/payload-types";
 import { Carousel } from "@/components/ui/carousel";
 import { RandomHint } from "@/components/ui/random-hint";
 import { SectionHeading } from "@/components/ui/typography";
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 import { type BlockType } from "../payload-blocks/types";
 import { showcase } from "./constants";
@@ -15,7 +15,7 @@ interface ShowcaseSectionProps extends Pick<ShowcaseBlockType, "showcases"> {}
 
 export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 	const projectShowcases =
-		showcases?.filter((v) => isPopupulated<Project>(v)) ?? [];
+		showcases?.filter((v) => isPopulated<Project>(v)) ?? [];
 
 	return (
 		<div className="flex size-full items-center justify-center">
@@ -36,7 +36,7 @@ export const ShowcaseSection = ({ showcases }: ShowcaseSectionProps) => {
 									metadata?.thumbnail?.type === "livepreview";
 								const thumbnailUrl = isLivePreviewAvailable
 									? (metadata.thumbnail?.["live-preview-link"] ?? "")
-									: media?.images && isPopupulated<Image>(media.images[0])
+									: media?.images && isPopulated<Image>(media.images[0])
 										? (media.images[0].url ?? "")
 										: "";
 
