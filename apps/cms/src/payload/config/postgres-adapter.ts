@@ -1,3 +1,5 @@
+import path from "node:path";
+
 import { postgresAdapter } from "@payloadcms/db-postgres";
 
 export const dbAdapterConfig = (connStr: string) =>
@@ -10,4 +12,5 @@ export const dbAdapterConfig = (connStr: string) =>
 				rejectUnauthorized: true,
 			},
 		},
+		migrationDir: path.resolve(process.cwd(), "src/payload/migrations"),
 	});
