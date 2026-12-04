@@ -43,9 +43,9 @@ const ShowcaseSlugRouteRoute = ShowcaseSlugRouteRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShowcaseStaticRoute = ShowcaseStaticRouteImport.update({
-  id: '/static',
-  path: '/static',
-  getParentRoute: () => ShowcaseRouteRoute,
+  id: '/showcase/static',
+  path: '/showcase/static',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ShowcaseSlugIndexRoute = ShowcaseSlugIndexRouteImport.update({
   id: '/',
@@ -114,6 +114,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ShowcaseSlugRouteRoute: typeof ShowcaseSlugRouteRouteWithChildren
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  ShowcaseStaticRoute: typeof ShowcaseStaticRoute
   DevIndexRoute: typeof DevIndexRoute
 }
 
@@ -156,10 +157,10 @@ declare module '@tanstack/react-router' {
     }
     '/showcase/static': {
       id: '/showcase/static'
-      path: '/static'
+      path: '/showcase/static'
       fullPath: '/showcase/static'
       preLoaderRoute: typeof ShowcaseStaticRouteImport
-      parentRoute: typeof ShowcaseRouteRoute
+      parentRoute: typeof rootRouteImport
     }
     '/showcase/$slug/': {
       id: '/showcase/$slug/'
@@ -187,6 +188,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ShowcaseSlugRouteRoute: ShowcaseSlugRouteRouteWithChildren,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  ShowcaseStaticRoute: ShowcaseStaticRoute,
   DevIndexRoute: DevIndexRoute,
 }
 export const routeTree = rootRouteImport
