@@ -34,7 +34,7 @@ export const ShowcaseHeader = ({
 						Back to selected work
 					</Link>
 
-					<ul className="flex items-center gap-x-2">
+					<ul className="flex items-center gap-x-2 text-sm tracking-tighter">
 						{links?.map(({ id, label, URL }) => (
 							<li
 								key={id}

@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 import { Marquee } from "@/components/ui/marquee";
 import { Logo } from "@/components/ui/mrbananaaa-logo";
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 import { type BlockType } from "../payload-blocks/types";
 
@@ -101,7 +101,7 @@ export const MarqueeHero = ({
 					<div className="absolute inset-0 size-full place-self-center">
 						<div className="mx-auto flex size-full items-center justify-center overflow-hidden">
 							<div className="flex h-[calc(1/2.8*100%)] max-w-sm items-center overflow-hidden sm:max-w-lg md:h-[calc(1/2.5*100%)] md:w-full">
-								{withimage && isPopupulated<Image>(image) && (
+								{withimage && isPopulated<Image>(image) && (
 									<div className="border-primary rounded-full border-[1.5px] p-3">
 										<AnimatedLogo image={image} />
 									</div>

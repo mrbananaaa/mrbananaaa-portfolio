@@ -23,7 +23,7 @@ export const HeroSection = ({
 				{heroData?.eyebrow ?? null}
 			</p>
 
-			<h1 className="font-display text-5xl leading-[90%] font-semibold tracking-[-0.06em] md:text-7xl">
+			<h1 className="font-display text-5xl leading-[110%] font-semibold tracking-[-0.06em] md:text-7xl">
 				{heroData?.title ?? null}
 			</h1>
 

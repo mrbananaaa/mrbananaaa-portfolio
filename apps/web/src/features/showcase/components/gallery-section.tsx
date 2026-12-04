@@ -1,27 +1,37 @@
-import { type Image } from "@repo/types/payload-types";
+import { type Image, type Project } from "@repo/types/payload-types";
 import { cn } from "cn";
 import { useState } from "react";
 
 import { GridCell } from "@/components/ui/grid/grid-cell";
 import { WebsiteThumbnail } from "@/components/ui/website-thumbnail";
+import { isPopulated } from "@/lib/cms";
+
+type ProjectThumbnail = NonNullable<Project["metadata"]>["thumbnail"];
 
 interface GallerySectionProps extends React.ComponentProps<"div"> {
 	livePreviewUrl: string;
 	livePreviewTitle: string;
 	projectMediaImages: Image[];
+	projectThumbnail: ProjectThumbnail;
 }
 
 export const GallerySection = ({
 	livePreviewUrl,
 	livePreviewTitle,
 	projectMediaImages,
+	projectThumbnail,
 	className,
 	...props
 }: GallerySectionProps) => {
+	const isLivePreviewAvailable = projectThumbnail?.type === "livepreview";
+
 	const [mainSectionType, setMainSectionType] = useState<
 		"livepreview" | "image"
-	>("livepreview");
-	const [currentImage, setCurrentImage] = useState<Image | null>(null);
+	>(() => (isLivePreviewAvailable ? "livepreview" : "image"));
+
+	const [currentImage, setCurrentImage] = useState<Image | null>(() =>
+		isPopulated<Image>(projectMediaImages[0]) ? projectMediaImages[0] : null,
+	);
 
 	return (
 		<GridCell
@@ -31,9 +41,9 @@ export const GallerySection = ({
 		>
 			<figure className="flex h-full max-h-[60svh] items-center justify-center gap-x-4 overflow-y-hidden">
 				<div className="bg-muted border-foreground/20 relative h-90 w-160 overflow-hidden rounded-xl border-[0.1px]">
-					{mainSectionType === "livepreview" ? (
+					{isLivePreviewAvailable && mainSectionType === "livepreview" ? (
 						<WebsiteThumbnail
-							src={livePreviewUrl}
+							src={projectThumbnail["live-preview-link"] ?? livePreviewUrl}
 							title={livePreviewTitle}
 							width={640}
 							height={360}
@@ -53,20 +63,22 @@ export const GallerySection = ({
 
 				{projectMediaImages.length !== 0 ? (
 					<div className="flex h-full max-h-[55svh] max-w-[40%] flex-wrap justify-center gap-2 overflow-y-scroll p-2">
-						<div
-							className={`bg-muted-foreground/20 group flex h-13.5 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-md lg:h-27 lg:w-48 ${mainSectionType === "livepreview" ? "border-primary border-2" : ""}`}
-						>
-							<button
-								type="button"
-								onClick={() => {
-									setMainSectionType("livepreview");
-									setCurrentImage(null);
-								}}
-								className="font-display cursor-pointer text-sm leading-[80%] font-bold tracking-[-0.06em] duration-300 group-hover:text-lg lg:text-xl group-hover:lg:text-2xl"
+						{isLivePreviewAvailable && (
+							<div
+								className={`bg-muted-foreground/20 group flex h-13.5 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-md lg:h-27 lg:w-48 ${mainSectionType === "livepreview" ? "border-primary border-2" : ""}`}
 							>
-								Live <br /> Preview
-							</button>
-						</div>
+								<button
+									type="button"
+									onClick={() => {
+										setMainSectionType("livepreview");
+										setCurrentImage(null);
+									}}
+									className="font-display cursor-pointer text-sm leading-[80%] font-bold tracking-[-0.06em] duration-300 group-hover:text-lg lg:text-xl group-hover:lg:text-2xl"
+								>
+									Live <br /> Preview
+								</button>
+							</div>
+						)}
 
 						{projectMediaImages.map(({ id, url, alt }, i) => {
 							return (

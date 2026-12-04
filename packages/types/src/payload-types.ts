@@ -245,8 +245,12 @@ export interface Project {
   metadata?: {
     title?: string | null;
     summary?: string | null;
-    thumbnail?: (number | null) | Image;
     status?: ('finished' | 'wip') | null;
+    thumbnail?: {
+      type?: ('livepreview' | 'image') | null;
+      'live-preview-link'?: string | null;
+      image?: (number | null) | Image;
+    };
   };
   /**
    * Project page hero section
@@ -573,8 +577,14 @@ export interface ProjectsSelect<T extends boolean = true> {
     | {
         title?: T;
         summary?: T;
-        thumbnail?: T;
         status?: T;
+        thumbnail?:
+          | T
+          | {
+              type?: T;
+              'live-preview-link'?: T;
+              image?: T;
+            };
       };
   hero?:
     | T

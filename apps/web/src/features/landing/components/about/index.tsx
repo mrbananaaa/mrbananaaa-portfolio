@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useRef } from "react";
 
-import { isPopupulated } from "@/lib/cms";
+import { isPopulated } from "@/lib/cms";
 
 import { type BlockType } from "../payload-blocks/types";
 import { MrbananaaaAvatar } from "./mrbananaaaa-avatar";
@@ -73,7 +73,7 @@ export const AboutSection = ({ avatar }: AboutSectionProps) => {
 		<div ref={containerRef} className="flex size-full items-center">
 			<div className="flex w-full flex-col items-center gap-y-8 md:flex-row md:gap-x-10 md:gap-y-0 lg:justify-between xl:justify-center xl:gap-x-30">
 				<div className="flex-1 md:max-w-lg">
-					{avatar && isPopupulated<Image>(avatar) ? (
+					{avatar && isPopulated<Image>(avatar) ? (
 						<div className="size-full">
 							<img
 								src={avatar.url ?? ""}
