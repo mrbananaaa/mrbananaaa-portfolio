@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
-import { useEffect, useRef } from "react";
 
 import { GridContainer } from "@/components/ui/grid/grid-container";
 import { FooterSection } from "@/features/footer/components/footer";
@@ -19,22 +18,6 @@ export const Route = createFileRoute("/")({
 
 function LandingPage() {
 	const { liveData } = useLandingData();
-
-	const initialDataRef = useRef(liveData.data);
-
-	useEffect(() => {
-		if (initialDataRef.current === undefined && liveData.data !== undefined) {
-			initialDataRef.current = liveData.data;
-			return;
-		}
-
-		if (
-			liveData.data !== undefined &&
-			initialDataRef.current !== liveData.data
-		) {
-			window.location.reload();
-		}
-	}, [liveData.data]);
 
 	const socialLinks = filterSocialLinks(liveData.data);
 
