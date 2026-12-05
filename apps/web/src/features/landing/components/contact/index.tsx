@@ -54,7 +54,11 @@ export const ContactSection = () => {
 							</a>
 						)}
 
-						<a href="/resume.pdf" target="_blank" rel="noopener">
+						<a
+							href="https://docs.google.com/document/d/1P_nigY5lZfwdQJV7QrG3JHV44l77eDNkZ092QuFNtco/edit?usp=sharing"
+							target="_blank"
+							rel="noopener"
+						>
 							<InteractiveHoverButton className="border-foreground/20 h-14 w-38 rounded-lg border-[0.1px] text-sm font-semibold shadow-sm">
 								View Resume
 							</InteractiveHoverButton>
