@@ -39,9 +39,6 @@ function LandingPage() {
 	const socialLinks = filterSocialLinks(liveData.data);
 
 	const pageLayoutBlocks = liveData.data["page-layout"]?.layouts;
-	if (pageLayoutBlocks) {
-		pageLayoutBlocks.length = 0;
-	}
 
 	return (
 		<LandingPageLayout footerSlot={<FooterSection socialLinks={socialLinks} />}>
