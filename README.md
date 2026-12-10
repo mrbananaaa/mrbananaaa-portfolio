@@ -2,10 +2,10 @@
 
 A personal developer portfolio built to showcase my work, technical experience, and selected projects. More than a static portfolio, this project explores a content-driven architecture with a dedicated CMS, reusable UI packages, and a modern full-stack React application.
 
-**Live Website:** [mrbananaaa.vercel.app](https://mrbananaaa.vercel.app)  
-**Repository:** [github.com/mrbananaaa/mrbananaaa-portfolio](https://github.com/mrbananaaa/mrbananaaa-portfolio)
-**Instagram (hehe):** [https://www.instagram.com/mr.bananaaa69](https://www.instagram.com/mr.bananaaa69/)
-**Email:** [Mail me](mailto:mailme.mrbananaaaid@gmail.com)
+- **Live Website:** [mrbananaaa.vercel.app](https://mrbananaaa.vercel.app)  
+- **Repository:** [github.com/mrbananaaa/mrbananaaa-portfolio](https://github.com/mrbananaaa/mrbananaaa-portfolio)
+- **Instagram (hehe):** [https://www.instagram.com/mr.bananaaa69](https://www.instagram.com/mr.bananaaa69/)
+- **Email:** [Mail me](mailto:mailme.mrbananaaaid@gmail.com)
 
 ## Overview
 
