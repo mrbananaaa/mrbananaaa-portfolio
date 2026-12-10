@@ -1,333 +1,389 @@
-# Made with 💖 by mrbananaaa
+# mrbananaaa — Developer Portfolio
 
-### Configuration Note.
+A personal developer portfolio built to showcase my work, technical experience, and selected projects. More than a static portfolio, this project explores a content-driven architecture with a dedicated CMS, reusable UI packages, and a modern full-stack React application.
 
-#### Tailwind related
+**Live Website:** [mrbananaaa.vercel.app](https://mrbananaaa.vercel.app)  
+**Repository:** [github.com/mrbananaaa/mrbananaaa-portfolio](https://github.com/mrbananaaa/mrbananaaa-portfolio)
+**Instagram (hehe):** [https://www.instagram.com/mr.bananaaa69](https://www.instagram.com/mr.bananaaa69/)
 
-Configuration inside .nvim.lua are used to override tailwind css config finding for v4 so the lsp know where to find the correct style.css or  the one that do the @import "tailwindcss", without this the tailwindcss lsp (configured via native nvim lsp) failed to find the correct root marker and all of tooling that related to tailwind like autocomplete, sorting, etc. are unuseable. Nothing about build, compiling, or linking are configured or modyfied here, it's just for the IntelleSense to work properly.
+## Overview
 
-You need to enable `exrc` on your neovim config so you can use `.nvim.lua`, here's how to enable it:
-`vim.o.exrc = true` - put it somewhere on your neovim config. For the first time load this you'll be warn to view and trust this file using :trust
+This repository contains my personal portfolio and its content management system.
 
-TODO: configure this for vscode too
+I built it with the intention of having full control over the presentation, content structure, and underlying architecture rather than relying on a prebuilt portfolio template or third-party website builder.
 
-### Catalog
-`pnpm add -w <package>@<version> --save-catalog`
+The application is organized as a pnpm workspace monorepo, separating the public-facing website, CMS, and shared packages into independent applications and modules.
 
-- Deps
-    - react: cms:19.2.6, web:^19.2.0
-    - react-dom: cms:19.2.6, web:^19.2.0
-    - zod: cms:-, web:^4.3.6
-    - tailwindcss: cms:^4.3.3, web:^4.1.18
+The frontend uses TanStack Start and React, while Payload CMS handles content management and provides the API consumed by the website.
 
-- Dev-deps
-    - typescript: cms:5.7.3, web:^6.0.2
-    - @types/node: cms:22.19.9, web: ^22.10.2
-    - @types/react: cms:19.2.14, web: ^19.2.0
-    - @types/react-dom: cms:19.2.13, web: ^19.2.0
-    - biome: 2.6.3
-    - vite: ^8.0.0
-    - shadcn: ^4.23.0
+The project also serves as a practical exploration of modern full-stack development, including server-side rendering, typed environment configuration, reusable component systems, CMS integration, and containerized development.
 
-### environment variable notes - DELETE LATER
-- landing
-    - need to know where the cms for the api fetching
+## Applications
 
-- cms
-    - need to know where the landing for live preview
+| Application | Description |
+| --- | --- |
+| `apps/web` | Public-facing portfolio built with TanStack Start and React. |
+| `apps/cms` | Headless CMS powered by Payload CMS for managing portfolio content. |
 
-## Testing guide
+## Architecture
 
-### Philosophy
-
-Test behavior at the boundary where it can regress: web data/relationship
-helpers and user-visible showcase interactions, plus CMS access rules and
-Payload-backed reads. Prefer focused semantic assertions over snapshots,
-implementation details, or generated Payload types. Use typecheck, lint, and
-build as contract checks for packages and generated artifacts that do not have
-meaningful runtime behavior.
-
-### Web tests
-
-`apps/web` uses Vitest with a jsdom environment and React Testing Library for
-component interactions. Tests live beside the source as
-`*.test.ts` or `*.test.tsx` files and run with:
+The repository follows a straightforward monorepo structure without introducing an additional monorepo orchestration tool.
 
 ```text
-pnpm --filter web test
+mrbananaaa-portfolio/
+├── apps/
+│   ├── web/                 # Portfolio website
+│   └── cms/                 # Payload CMS
+│
+├── packages/
+│   ├── ui/                  # Shared UI components and styles
+│   ├── config/              # Shared configuration
+│   ├── constants/           # Shared application constants
+│   └── types/               # Shared TypeScript types
+│
+├── docker/
+│   ├── compose.yaml
+│   ├── compose.dev.yaml
+│   ├── compose.staging.yaml
+│   ├── web.Dockerfile
+│   └── cms.Dockerfile
+│
+├── infra/
+│   └── caddy/               # Reverse proxy configuration
+│
+├── package.json
+├── pnpm-workspace.yaml
+└── pnpm-lock.yaml
 ```
 
-The current suite covers social-link filtering, populated CMS relationships,
-and the showcase gallery's live-preview/image selection behavior. Use semantic
-roles, labels, and titles when adding UI coverage; do not assert Tailwind
-class lists unless the class itself is the behavior under test.
+### Technology Stack
 
-### CMS tests
+**Frontend**
+- [React 19](https://react.dev/)
+- [TanStack Start](https://tanstack.com/start/latest)
+- [TanStack Router](https://tanstack.com/router/latest)
+- [TanStack Query](https://tanstack.com/query/latest)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
 
-`apps/cms` keeps Vitest integration tests under `tests/int` and Playwright
-browser tests under `tests/e2e`:
+**Content Management**
+- [Payload CMS 3](https://payloadcms.com/)
+- [Lexical](https://lexical.dev/) rich-text editor
+- Payload Live Preview
+- [PostgreSQL](https://www.postgresql.org/)
 
-```text
+**UI & Animation**
+- [Base UI](https://base-ui.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [GSAP](https://gsap.com/)
+- [Motion](https://motion.dev/)
+- [Lenis](https://lenis.darkroom.engineering/)
+
+**Developer Experience & Infrastructure**
+- TypeScript
+- pnpm workspaces
+- Zod
+- Envin
+- Biome
+- Vitest
+- React Testing Library
+- Playwright
+- Docker
+- Caddy
+
+**External Services**
+- S3-compatible object storage for media
+- Resend for email delivery
+
+## Key Implementation Details
+
+### 1. Monorepo Architecture
+
+I use pnpm workspaces to organize multiple applications and shared packages within a single repository.
+
+This keeps application boundaries explicit while allowing reusable components, configuration, constants, and types to be maintained centrally.
+
+Shared packages use workspace dependencies and direct subpath exports rather than relying on large barrel exports.
+
+### 2. Headless CMS Integration
+
+Payload CMS acts as the content management layer rather than coupling content directly to frontend components.
+
+The CMS includes collections for:
+
+- Projects
+- Categories
+- Technologies
+- Images
+- Documents
+- Users
+
+It also provides a landing page global for managing homepage content.
+
+The website consumes CMS data through its own integration layer, keeping content retrieval separate from presentation.
+
+### 3. Live Preview
+
+The project integrates Payload Live Preview with the React frontend.
+
+This provides a content editing workflow where changes can be previewed on the website without treating the CMS admin interface as the final presentation layer.
+
+### 4. Shared UI System
+
+The `packages/ui` workspace contains reusable UI components, hooks, utilities, and global styles.
+
+Both applications can consume shared UI resources without duplicating their implementations.
+
+### 5. Environment Configuration
+
+Environment variables are validated using Envin and Zod.
+
+The configuration distinguishes shared, server-only, and client-exposed variables, helping prevent accidental exposure of server configuration in client bundles.
+
+### 6. Testing
+
+Testing focuses on behavior that matters at application boundaries.
+
+The web application uses Vitest, jsdom, and React Testing Library for component and interaction tests.
+
+The CMS uses Vitest integration tests and Playwright for browser-level testing.
+
+## Getting Started
+
+You can run the applications locally without Docker. The following instructions cover the development setup.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) 24 or newer
+- [pnpm](https://pnpm.io/) 12.15.0
+- PostgreSQL
+- An S3-compatible storage service for CMS media functionality
+- A Resend account/API key for email functionality
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrbananaaa/mrbananaaa-portfolio.git
+
+cd mrbananaaa-portfolio
+```
+
+### 2. Install dependencies
+
+```bash
+pnpm install
+```
+
+### 3. Configure environment variables
+
+Both applications require their own environment configuration.
+
+Copy the example files:
+
+```bash
+cp apps/web/.env.example apps/web/.env.development.local
+
+cp apps/cms/.env.example apps/cms/.env.development.local
+```
+
+Update the values according to your local environment.
+
+**Web — `apps/web/.env.development.local`**
+
+```env
+NODE_ENV=development
+PORT=3000
+HOST=0.0.0.0
+
+PAYLOAD_UPSTREAM_URL=http://localhost:3001
+UPSTREAM_DEV_URL=http://localhost:3000
+
+VITE_UPSTREAM_URL=http://localhost:3001
+VITE_SITE_URL=http://localhost:3000
+```
+
+**CMS — `apps/cms/.env.development.local`**
+
+```env
+NODE_ENV=development
+PORT=3001
+HOST=0.0.0.0
+
+PAYLOAD_SECRET=YOUR_BASE64_SECRET
+
+PAYLOAD_ADMIN_EMAIL=admin@example.com
+PAYLOAD_ADMIN_USERNAME=admin
+PAYLOAD_ADMIN_PASSWORD=YOUR_LOCAL_PASSWORD
+
+POSTGRESS_CONNECTION_STRING=YOUR_POSTGRESQL_CONNECTION_STRING
+
+UPSTREAM_DEV_URL=http://localhost:3001
+LANDING_UPSTREAM_URL=http://localhost:3000
+SITE_UPSTREAM_URL=http://localhost:3000
+
+S3_ACCESS_KEY_ID=YOUR_BASE64_ACCESS_KEY
+S3_SECRET=YOUR_BASE64_SECRET_KEY
+S3_BUCKET=YOUR_BUCKET_NAME
+S3_ENDPOINT=YOUR_S3_ENDPOINT
+S3_PUBLIC_DOMAIN_URL=YOUR_PUBLIC_STORAGE_URL
+S3_PUBLIC_DEV_URL=YOUR_DEV_STORAGE_URL
+
+EMAIL_FROM_ADDRESS=admin@example.com
+EMAIL_FROM_NAME=Portfolio CMS
+RESEND_API_KEY=YOUR_RESEND_API_KEY
+
+SEED_DB=false
+STANDALONE_BUILD=false
+```
+
+Generate a Payload secret using:
+
+```bash
+openssl rand -base64 32
+```
+
+The CMS environment schema validates the S3 credentials as Base64 strings. Supply properly encoded credentials and valid service endpoints.
+
+The CMS currently uses its PostgreSQL adapter for application data. Configure a reachable PostgreSQL instance and the required external service credentials before starting the CMS.
+
+**Note:** The example environment files contain placeholders, not production-ready credentials. Never commit your local environment files or real secrets.
+
+### 4. Start the applications
+
+Open two terminal sessions from the repository root.
+
+**Terminal 1 — CMS**
+
+```bash
+pnpm --filter cms dev -- --port 3001
+```
+
+**Terminal 2 — Portfolio website**
+
+```bash
+pnpm --filter web dev
+```
+
+The applications should now be accessible at:
+
+| Application | URL |
+| --- | --- |
+| Portfolio | http://localhost:3000 |
+| Payload Admin | http://localhost:3001/admin |
+
+You can use the Payload admin interface to manage content consumed by the portfolio website.
+
+> The applications are started separately because both development servers have their own default port configuration. The root `pnpm dev` script starts workspace applications in parallel without automatically assigning distinct ports.
+
+## Available Scripts
+
+### Root-level commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start workspace development scripts in parallel. |
+| `pnpm build` | Build all applications. |
+| `pnpm typecheck` | Run TypeScript checks across the workspace. |
+| `pnpm lint` | Run Biome linting. |
+| `pnpm test` | Run web tests and CMS integration tests. |
+| `pnpm format` | Format repository files using Biome. |
+
+### Application-specific commands
+
+**Web**
+
+```bash
+pnpm --filter web dev
+pnpm --filter web build
+pnpm --filter web start
+pnpm --filter web test
+pnpm --filter web typecheck
+```
+
+**CMS**
+
+```bash
+pnpm --filter cms dev
+pnpm --filter cms build
+pnpm --filter cms start
 pnpm --filter cms test:int
 pnpm --filter cms test:e2e
-pnpm test
+pnpm --filter cms typecheck
 ```
 
-`pnpm test` runs the repository's web unit/component suite and CMS integration
-suite. Playwright starts the CMS dev server through its configured
-`webServer`; run `test:e2e` separately when browser coverage is needed.
+For browser-based CMS testing, run:
 
-CMS integration tests use the local SQLite database. Vitest supplies safe test
-defaults for the Payload secret, admin seed credentials, and
-`DATABASE_URL=file:./.db`; do not put real credentials in test fixtures.
-Admin E2E tests use `tests/helpers/seedUser.ts` and remove the seeded user in
-cleanup. Keep created records and files isolated and restore any fixtures that
-are intentionally modified by a test.
-
-### What belongs in a test
-
-- Access-control decisions, public/private API behavior, not-found handling,
-  relationship mapping, and interactive state transitions.
-- A small browser smoke test for a critical route or authenticated admin flow.
-- Build/type contracts for generated route trees, Payload types, and shared
-  packages.
-
-Avoid tests for static constants, generated type declarations, incidental
-markup, or placeholder/development-only routes unless they become production
-dependencies.
-
-### CI and troubleshooting
-
-Run `pnpm test`, then the relevant typecheck/build commands before merging.
-For browser coverage, run `pnpm --filter cms test:e2e` with CI configured so
-Playwright uses its single-worker/retry settings.
-
-- If CMS tests fail during environment validation, confirm the Vitest setup is
-  loading and that the local SQLite URL is available.
-- If Payload reports a missing secret, set `PAYLOAD_SECRET` for the process;
-  the test setup provides a non-production default for local runs.
-- If the web build rejects environment variables, provide valid
-  `UPSTREAM_DEV_URL`, `CMS_INTERNAL_URL`, `UPSTREAM_URL`, and
-  `VITE_SITE_PUBLIC_URL` values before running `pnpm --filter web build`.
-- If Playwright cannot connect, ensure the configured CMS dev server port is
-  free and that the `webServer` command can start from `apps/cms`.
-
-## Project showcase
-
-The static example at `apps/web/src/routes/showcase/static.tsx` demonstrates the
-shape of a reusable project detail page. It is intentionally an example, not a
-claim about every project in the portfolio.
-
-### Content structure
-
-Use this order when writing a project case study:
-
-1. **Hero** — project title, one-sentence summary, status, and primary link.
-2. **Context** — what the project is and who it serves.
-3. **Goals** — the outcome the project was intended to support.
-4. **Constraints** — technical, time, product, or content limits.
-5. **Role** — what you personally designed, built, or maintained.
-6. **Deep dive** — repeat `Problem → Decision → Implementation → Result` for
-   important decisions.
-7. **Selected features** — two to four concrete capabilities.
-8. **Outcome** — evidence, current status, or an honest statement that it is
-   still in progress.
-9. **Lessons and next steps** — what changed your thinking and what remains.
-10. **Links and media** — live URL, repository, screenshots, recordings, or
-    diagrams.
-
-### AI-assisted writing workflow
-
-Start with rough facts rather than polished prose. For each section, provide
-the project name, audience, problem, your role, decisions, implementation
-details, evidence, and links. Ask AI to organize those notes into the
-structure above, keep the tone concise, and identify missing information.
-
-AI must not invent clients, users, dates, metrics, technologies, outcomes, or
-responsibilities. If a fact is not available, write `[NEEDS INPUT]` and keep
-the sentence neutral until it can be verified. Treat generated copy as a draft:
-review it against the repository, project assets, and your own experience
-before publishing it.
-
-## i18n and SEO implementation plan
-
-This plan describes the next phase after the static showcase prototype. The
-current web app is primarily an English, static TypeScript site with a single
-landing route, a placeholder showcase index, and root-level SEO metadata. Keep
-the first implementation small and reversible; do not introduce CMS coupling
-until the content model and route behavior are stable.
-
-### 1. Locale strategy and route shape
-
-- Start with `en` as the default locale and add one additional locale only
-  when there is real translated content to review.
-- Use explicit locale prefixes for translated pages:
-  `/en/`, `/id/`, `/en/showcase/<slug>`, and `/id/showcase/<slug>`.
-- Redirect the unprefixed landing route to the default locale, or keep it as
-  the canonical default only if the router and hosting setup make that clearer.
-- Store the supported locale list and default locale in one typed web config.
-- Avoid browser-language redirects until a stable preference/cookie strategy
-  exists; automatic redirects can make sharing and indexing unpredictable.
-
-### 2. Locale-ready content model
-
-Keep content separate from components and give every translatable record a
-stable key:
-
-- `slug`, `locale`, `title`, `summary`, `context`, `goals`, `constraints`,
-  `role`, `deepDive`, `features`, `outcome`, `lessons`, `links`, and `media`.
-- Keep technology names, URLs, image paths, and other proper nouns outside
-  translated prose where possible.
-- Use typed message dictionaries for interface labels and typed project records
-  for case-study content.
-- Treat missing translations as explicit `[NEEDS INPUT]` during development,
-  not as silently copied or empty content in production.
-
-### 3. Translation workflow and review
-
-1. Write and fact-check the source locale first.
-2. Extract repeated interface labels into locale dictionaries.
-3. Translate project content while preserving headings, links, code terms, and
-   evidence.
-4. Have a human review meaning, tone, names, technical terms, and
-   right-to-left or longer-text layout where applicable.
-5. Add a locale only after its content, metadata, navigation, and links are
-   complete.
-
-AI may organize or translate supplied facts, but must not invent clients,
-metrics, dates, responsibilities, technologies, or outcomes. Mark missing
-facts as `[NEEDS INPUT]` and block publication until they are reviewed.
-
-### 4. Per-route and per-project metadata
-
-Create a route metadata helper that receives the locale and project record.
-Every index, landing, and project route should define its own:
-
-- localized title and description;
-- canonical URL;
-- Open Graph and Twitter title, description, URL, image, and image dimensions;
-- `og:locale` plus alternate locale values;
-- robots behavior for draft, placeholder, or unpublished content.
-
-Use the configured public site origin for absolute URLs. Keep metadata
-generation deterministic on the server and avoid using browser-only state.
-
-### 5. Sitemap, robots, canonical, and hreflang
-
-- Generate `sitemap.xml` from the supported locales and published project
-  slugs only.
-- Exclude drafts, placeholder pages, duplicate aliases, and CMS previews.
-- Add `robots.txt` with the public sitemap URL and explicit rules for private
-  or development paths.
-- Emit one canonical URL per localized page.
-- Emit reciprocal `hreflang` links for every translated equivalent, including
-  `x-default` where the default route is known.
-- Verify that canonical and alternate URLs use the same normalized origin,
-  trailing-slash policy, and locale casing.
-
-### 6. JSON-LD and social images
-
-- Add `Person` and `WebSite` JSON-LD at the site level when the identity and
-  public URLs are confirmed.
-- Add `CreativeWork` or `Article` JSON-LD for project case studies only when
-  the project facts, author, dates, and image are verified.
-- Escape and serialize JSON-LD through the framework-safe head mechanism; do
-  not concatenate untrusted content into script strings.
-- Provide a default social image and allow each published project to override
-  it with an approved image and meaningful alt/description metadata.
-
-### 7. Accessibility and performance requirements
-
-- Every locale must preserve heading order, link purpose, keyboard navigation,
-  focus visibility, language metadata, and meaningful image alternatives.
-- Test longer translations for overflow, clipping, wrapping, and responsive
-  navigation before publishing.
-- Keep above-the-fold content server-renderable and lazy-load below-the-fold
-  media and external previews.
-- Respect reduced motion in every locale and avoid making translation loading
-  block the first meaningful content.
-- Prefer optimized local images for SEO/social previews; treat live iframes as
-  optional enhancements rather than the only project evidence.
-
-### 8. Implementation order
-
-1. Confirm the public origin, trailing-slash policy, supported locales, and
-   translation ownership.
-2. Add typed locale/config helpers and a small interface-message dictionary.
-3. Add locale-aware route utilities and a localized landing route.
-4. Convert showcase content into typed locale-aware project records.
-5. Add localized project routes and route-specific metadata.
-6. Add canonical/hreflang generation, sitemap, and robots.
-7. Add reviewed JSON-LD and social-image handling.
-8. Test accessibility, responsive layouts, long translations, builds, and
-   production-like crawls.
-9. Migrate the stable content model to Payload only if editorial workflows
-   justify the added operational complexity.
-
-### 9. Acceptance criteria
-
-- Supported locale routes render directly, refresh correctly, and link only to
-  the same locale unless an intentional language switch is used.
-- Every published route has unique localized title/description metadata,
-  absolute canonical URLs, correct hreflang alternates, and valid social data.
-- Sitemap and robots include only public routes and use the configured origin.
-- Project pages use verified facts, never silent fabricated fallbacks, and
-  clearly identify missing input during development.
-- Keyboard, screen-reader, reduced-motion, long-text, mobile, and slow-media
-  checks pass for every supported locale.
-- Web typecheck, lint, build, and the relevant route/SEO tests pass before
-  release.
-
-### Rewrite Env
-
-The Problem (Why it crashed)
-
-In TanStack Start / Vite, import.meta.env strips away variables that aren't prefixed with VITE_ on the client side. When you did { ...process.env, ...import.meta.env }, variables like UPSTREAM_URL became undefined in the browser. Because it was in sharedSchema, t3-env evaluated it on bootup, found undefined, and crashed—even though you weren't using it yet.
-
-The Solution (The "Safe" Way)
-
-1. Move server-only variables out of sharedSchema and into serverSchema.
-2. Explicitly separate your runtime environments instead of spreading (...) objects blindly. This prevents secret leaks and ensures NODE_ENV doesn't fall back to defaults in production.
-
-```ts
-// ─── STEP 1: DEFINE CONFIG (env.config.ts) ───────────────────────────────────
-import { z } from "zod";
-
-export const sharedSchema = {
-  NODE_ENV: z.enum(["production", "development", "testing"]).default("development"),
-};
-
-export const serverSchema = {
-  UPSTREAM_URL: z.string().url(),     // 👈 Kept here so the client bundle completely ignores it
-  UPSTREAM_DEV_URL: z.string().url(),
-  CMS_INTERNAL_URL: z.string().url(),
-};
-
-export const clientSchema = {
-  VITE_SITE_PUBLIC_URL: z.string().url(),
-};
-
-// ─── STEP 2: EXPLICIT RUNTIME MAPPING (env.ts) ───────────────────────────────
-import { createEnv } from "@t3-oss/env-core";
-import { serverSchema, clientSchema, sharedSchema } from "./env.config";
-
-export const env = createEnv({
-  server: serverSchema,
-  client: clientSchema,
-  shared: sharedSchema,
-  clientPrefix: "VITE_",
-  
-  // 🛡️ Explicitly map runtimes to prevent undefined crashes and secret leaks
-  runtimeEnv: typeof window === "undefined" 
-    ? {
-        ...process.env,
-        NODE_ENV: process.env.NODE_ENV,
-      }
-    : {
-        NODE_ENV: import.meta.env.MODE, // Uses Vite's optimized environment string
-        VITE_SITE_PUBLIC_URL: import.meta.env.VITE_SITE_PUBLIC_URL,
-      },
-      
-  emptyStringAsUndefined: true,
-});
+```bash
+pnpm --filter cms test:e2e
 ```
+
+Playwright manages its configured CMS development server through the test configuration.
+
+## Docker Development
+
+The repository also includes Docker configurations for running the applications behind Caddy.
+
+The development Compose configuration starts:
+
+- Portfolio web application
+- Payload CMS
+- Caddy reverse proxy
+
+To build the development images:
+
+```bash
+pnpm dev:build
+```
+
+Start the services:
+
+```bash
+pnpm dev:up
+```
+
+View logs:
+
+```bash
+pnpm dev:logs
+```
+
+Stop the services:
+
+```bash
+pnpm dev:down
+```
+
+Docker development uses the environment files configured in `docker/compose.dev.yaml`.
+
+Refer to the Docker configuration and individual Dockerfiles for additional deployment details.
+
+## Development Philosophy
+
+A few principles guide how I approach this project:
+
+- **Keep things simple:** Prefer straightforward solutions over unnecessary abstractions.
+- **Clear boundaries:** Separate applications and responsibilities without making the architecture unnecessarily complex.
+- **Type safety:** Use TypeScript and runtime validation to make application contracts more predictable.
+- **Reusable components:** Share UI and configuration where reuse provides actual value.
+- **Maintainability:** Keep dependencies, tooling, and development workflows manageable.
+- **Incremental development:** Build features around real requirements instead of implementing infrastructure without a practical need.
+
+## Current Status
+
+This repository is an actively developed personal portfolio project.
+
+The core architecture, frontend, CMS integration, and development infrastructure are in place. Some functionality and improvements may still evolve as the portfolio grows.
+
+The repository represents an ongoing effort to build and maintain a production-oriented application while exploring modern full-stack web development practices.
+
+## Links
+
+- **Live Portfolio:** https://mrbananaaa.vercel.app
+- **GitHub:** https://github.com/mrbananaaa
+- **Repository:** https://github.com/mrbananaaa/mrbananaaa-portfolio
+
+---
+
+Made with 💛 by [mrbananaaa](https://github.com/mrbananaaa).
