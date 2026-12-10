@@ -5,6 +5,7 @@ A personal developer portfolio built to showcase my work, technical experience, 
 **Live Website:** [mrbananaaa.vercel.app](https://mrbananaaa.vercel.app)  
 **Repository:** [github.com/mrbananaaa/mrbananaaa-portfolio](https://github.com/mrbananaaa/mrbananaaa-portfolio)
 **Instagram (hehe):** [https://www.instagram.com/mr.bananaaa69](https://www.instagram.com/mr.bananaaa69/)
+**Email:** [Mail me](mailto:mailme.mrbananaaaid@gmail.com)
 
 ## Overview
 
